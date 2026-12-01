@@ -1,10 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
+import type { ContentBlock, ContentSection } from '../content.config';
 
 const owners = [
-  { directory: 'addie', heading: "Addie's Adorables" },
-  { directory: 'katherine', heading: "Katherine's Kreations" },
+  {
+    directory: 'addie',
+    name: 'Addie',
+    heading: "Addie's Adorables",
+    description: 'Playful handmade crochet friends, accessories, and custom creations.',
+    initials: 'A',
+  },
+  {
+    directory: 'katherine',
+    name: 'Katherine',
+    heading: "Katherine's Kreations",
+    description: 'A collection of thoughtful crochet creations made by Katherine.',
+    initials: 'K',
+  },
 ];
 
 const adorables = await getCollection('pages', (entry) => {
@@ -18,12 +31,50 @@ const adorables = await getCollection('pages', (entry) => {
   );
 });
 
+function findFirstImageInBlocks(blocks: ContentBlock[] = []): string | undefined {
+  for (const block of blocks) {
+    if (block.type === 'image') {
+      return block.src;
+    }
+
+    if (block.type === 'gallery' && block.images.length > 0) {
+      return block.images[0];
+    }
+
+    if (block.type === 'block') {
+      const nestedImage = findFirstImageInBlocks(block.blocks);
+
+      if (nestedImage) {
+        return nestedImage;
+      }
+    }
+  }
+
+  return undefined;
+}
+
+function findFirstImage(sections: ContentSection[]): string | undefined {
+  for (const section of sections) {
+    const firstImage = findFirstImageInBlocks(section.blocks);
+
+    if (firstImage) {
+      return firstImage;
+    }
+  }
+
+  return undefined;
+}
+
 const sections = owners
   .map((owner) => ({
     ...owner,
     items: adorables
       .filter((adorable) => adorable.id.split('/')[1] === owner.directory)
-      .sort((first, second) => first.data.title.localeCompare(second.data.title)),
+      .sort((first, second) => first.data.title.localeCompare(second.data.title))
+      .map((adorable) => ({
+        ...adorable,
+        image: findFirstImage(adorable.data.sections),
+      })),
   }))
   .filter((section) => section.items.length > 0);
 ---
@@ -32,15 +83,41 @@ const sections = owners
   pageTitle="Adorables"
   description="Browse handmade crochet adorables."
 >
-  <article class="page-content adorables-page">
-    <div class="page-section">
+  <article class="page-content adorables-page makers-page">
+    <header class="maker-intro">
+      <p class="maker-eyebrow">Adorables</p>
+      <h1>Huggable friends, made by hand</h1>
+      <p>
+        Browse the collection and get to know the people behind each
+        adorable.
+      </p>
+    </header>
 
+    <div class="maker-directory">
       {sections.map((section) => (
-        <section class:list={["adorable-section", `adorable-section--${section.directory}`]}>
-          <h2>{section.heading}</h2>
+        <section
+          id={section.directory}
+          class:list={["maker-section", `maker-section--${section.directory}`]}
+        >
+          <div class="maker-section-header">
+            <div class="maker-avatar" aria-hidden="true">{section.initials}</div>
+            <div>
+              <p class="maker-label">Made by {section.name}</p>
+              <h2>{section.heading}</h2>
+              <p>{section.description}</p>
+            </div>
+          </div>
           <div class="card-grid">
             {section.items.map((adorable) => (
               <article class="content-card">
+                {adorable.image && (
+                    <img
+                      class="card-image"
+                      src={adorable.image}
+                      alt={adorable.data.title}
+                      loading="lazy"
+                    />
+                )}
                 <h3>
                   <a href={`/${adorable.id}/`}>{adorable.data.title}</a>
                 </h3>

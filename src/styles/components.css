@@ -32,6 +32,11 @@
   width: 100%;
 }
 
+.content-card .card-image {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .content-card h2,
 .content-card h3 {
   margin-bottom: var(--space-3xs);

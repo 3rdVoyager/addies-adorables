@@ -6,9 +6,11 @@ import type { PageFrontmatter } from "../content.config";
 const {
   frontmatter,
   homeHero = false,
+  maker,
 } = Astro.props as {
   frontmatter: PageFrontmatter;
   homeHero?: boolean;
+  maker?: string;
 };
 ---
 
@@ -17,6 +19,7 @@ const {
   description={frontmatter.description}
   standalone={frontmatter.standalone}
 >
+  {maker && <p class="maker-page-label">Made by {maker}</p>}
   {
     frontmatter.sections.map((section, index) => (
       <ContentSection

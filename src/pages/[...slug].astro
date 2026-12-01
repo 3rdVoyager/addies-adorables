@@ -13,6 +13,12 @@ export async function getStaticPaths() {
       },
       props: {
         frontmatter: page.data,
+        maker:
+          page.id.startsWith("adorables/addie/")
+            ? "Addie"
+            : page.id.startsWith("adorables/katherine/")
+              ? "Katherine"
+              : undefined,
       },
     }));
 }
