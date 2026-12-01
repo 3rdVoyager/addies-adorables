@@ -1,6 +1,7 @@
 ---
 title: "Crochet Snowman Hat"
-description: "A hat for those who love snow! $25."
+description: "A hat for those who love snow!"
+price: "$25"
 standalone: false
 sections:
   - color: blue

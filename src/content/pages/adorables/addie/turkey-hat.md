@@ -1,6 +1,7 @@
 ---
 title: "Crochet Turkey Hat"
-description: "A hilarious hat in honor of a very large and important meal! $25."
+description: "A hilarious hat in honor of a very large and important meal!"
+price: "$25"
 standalone: false
 sections:
   - color: pink

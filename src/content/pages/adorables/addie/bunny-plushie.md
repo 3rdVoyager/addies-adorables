@@ -1,6 +1,7 @@
 ---
 title: "Crochet Bunny Plushie"
 description: "The perfect little companion for any occasion!"
+price: "$15"
 standalone: false
 sections:
   - color: sage
@@ -9,7 +10,6 @@ sections:
         text: |
           # Crochet Bunny Plushie
           The perfect little companion for any occasion! Customizable bow and heart colors!
-          $15
       - type: image
         src: /assets/uploads/images/adorables/bunny-plushie.webp
         alt: "Crochet Bunny Plushie"

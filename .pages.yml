@@ -205,7 +205,7 @@ content:
     label: Pages
     type: collection
     path: src/content/pages
-    subfolders: true
+    subfolders: false
     format: yaml-frontmatter
     filename: "{fields.title}.md"
     view:
@@ -219,6 +219,39 @@ content:
       - name: description
         label: Page description
         type: text
+      - name: standalone
+        label: Standalone page
+        type: boolean
+        default: false
+      - name: sections
+        label: Page sections
+        component: section
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.color} section"
+
+  - name: adorables
+    label: Adorables
+    type: collection
+    path: src/content/pages/adorables
+    subfolders: true
+    format: yaml-frontmatter
+    filename: "{fields.title}.md"
+    view:
+      primary: title
+      fields: [title, price]
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: description
+        label: Page description
+        type: text
+      - name: price
+        label: Price
+        type: string
       - name: standalone
         label: Standalone page
         type: boolean
