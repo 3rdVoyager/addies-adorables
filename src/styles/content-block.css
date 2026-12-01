@@ -27,12 +27,6 @@
   color: var(--color-text-inverse);
 }
 
-.content-block-color--cream {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background: var(--cream-100);
-}
-
 .content-block-color--white {
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -49,4 +43,10 @@
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: var(--cream-200);
+}
+
+.content-block-color--purple {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: #f3edff;
 }

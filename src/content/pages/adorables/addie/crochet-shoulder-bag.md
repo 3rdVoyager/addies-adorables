@@ -2,7 +2,7 @@
 title: "Crochet Shoulder Bag"
 standalone: false
 sections:
-  - color: cream
+  - color: white
     layout: auto
     blocks:
       - type: text

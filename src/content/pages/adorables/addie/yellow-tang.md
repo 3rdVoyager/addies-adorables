@@ -3,7 +3,7 @@ title: "Crochet Yellow Tang"
 description: "A cute little fish that can travel out of water!"
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |

@@ -3,14 +3,14 @@ title: "Contact"
 description: "Get in touch to order an adorable or ask a question."
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |
           # Contact Us
 
           Have a question or ready to order? We would love to hear from you.
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |
@@ -19,7 +19,7 @@ sections:
           Send us a message at **hello@example.com**.
 
           To help us reply faster, include the item name, the colors you want, and the date you need it by.
-  - color: cream
+  - color: pink
     blocks:
       - type: text
         text: |

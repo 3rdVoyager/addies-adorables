@@ -3,7 +3,7 @@ title: "Crochet Hamster Plushie"
 description: "A chubby plushie for any rodent lover!"
 standalone: false
 sections:
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |

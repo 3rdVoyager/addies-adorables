@@ -4,7 +4,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 const owners = [
   { directory: 'addie', heading: "Addie's Adorables" },
-  { directory: 'katherine', heading: "Katherine's Adorables" },
+  { directory: 'katherine', heading: "Katherine's Kreations" },
 ];
 
 const adorables = await getCollection('pages', (entry) => {
@@ -32,9 +32,8 @@ const sections = owners
   pageTitle="Adorables"
   description="Browse handmade crochet adorables."
 >
-  <article class="page-content">
+  <article class="page-content adorables-page">
     <div class="page-section">
-      <h1>Browse Adorables</h1>
 
       {sections.map((section) => (
         <section class:list={["adorable-section", `adorable-section--${section.directory}`]}>
@@ -54,10 +53,3 @@ const sections = owners
     </div>
   </article>
 </PageLayout>
-
-<style>
-  .adorable-section--katherine .card-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 24rem));
-    justify-content: start;
-  }
-</style>

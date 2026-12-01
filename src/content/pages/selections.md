@@ -3,7 +3,7 @@ title: "Selections"
 description: "Browse handmade crochet adorables."
 standalone: true
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |

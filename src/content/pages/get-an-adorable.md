@@ -3,14 +3,14 @@ title: "Get an Adorable"
 description: "Ask Addie to make an adorable in your favorite colors."
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |
           # Get an Adorable
 
-          Every adorable can be made in any of your favorite colors. Tell us what you have in mind and Addie will make it just for you.
-  - color: cream
+          Every adorable can be made in any of your favorite colors. Tell us what you have in mind and we will make it just for you.
+  - color: white
     blocks:
       - type: text
         text: |
@@ -39,7 +39,7 @@ sections:
               ### 3. Addie Makes It
 
               Addie crochets your adorable by hand and delivers it to you.
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |
@@ -50,7 +50,7 @@ sections:
           Sizes can be adjusted where the pattern allows it.
 
           Add-ons like bows, hearts, or keychain rings can also be included.
-  - color: cream
+  - color: pink
     blocks:
       - type: text
         text: |

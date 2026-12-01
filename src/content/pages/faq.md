@@ -3,14 +3,14 @@ title: "FAQ"
 description: "Answers to common questions about ordering Addie's Adorables."
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |
           # Frequently Asked Questions
 
           Everything you need to know about ordering handmade adorables.
-  - color: cream
+  - color: white
     blocks:
       - type: text
         text: |
@@ -20,7 +20,7 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Get an Adorable"
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |
@@ -30,7 +30,7 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Get an Adorable"
-  - color: cream
+  - color: pink
     blocks:
       - type: text
         text: |

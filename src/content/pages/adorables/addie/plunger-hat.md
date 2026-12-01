@@ -3,7 +3,7 @@ title: "Crochet Plunger Hat"
 description: "The perfect hat for a trip to the bathroom!"
 standalone: false
 sections:
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |

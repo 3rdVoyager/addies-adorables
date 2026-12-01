@@ -3,7 +3,7 @@ title: "Crochet Turtles"
 description: "Adorable little turtles for any nature lover!"
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |

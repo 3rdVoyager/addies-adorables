@@ -123,7 +123,7 @@ components:
         type: select
         default: transparent
         options:
-          values: [navy, cream, white, slate, pink, transparent]
+          values: [navy, white, slate, pink, blue, purple, transparent]
       - name: variant
         label: Block style
         type: select
@@ -166,9 +166,9 @@ components:
         label: Section color
         type: select
         required: true
-        default: cream
+        default: white
         options:
-          values: [navy, cream, white, slate, pink]
+          values: [navy, white, slate, pink, blue, purple]
       - name: layout
         label: Layout
         type: select

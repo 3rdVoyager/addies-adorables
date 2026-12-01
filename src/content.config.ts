@@ -36,14 +36,14 @@ export type ContentBlock =
   | GalleryBlock
   | {
       type: "block";
-      color?: "navy" | "cream" | "white" | "slate" | "pink" | "transparent";
+      color?: "navy" | "white" | "slate" | "pink" | "blue" | "purple" | "transparent";
       variant?: "default" | "card";
       layout?: "auto" | "1col" | "2cols" | "3cols" | "4cols" | "5cols";
       blocks?: ContentBlock[];
     };
 
 export type ContentSection = {
-  color: "navy" | "cream" | "white" | "slate" | "pink";
+  color: "navy" | "white" | "slate" | "pink" | "blue" | "purple";
   layout?: "auto" | "1col" | "2cols" | "3cols" | "4cols" | "5cols";
   blocks?: ContentBlock[];
 };
@@ -89,7 +89,7 @@ const contentBlockSchema: ZodType<ContentBlock> = z.lazy(() =>
     }),
     z.object({
       type: z.literal("block"),
-      color: z.enum(["navy", "cream", "white", "slate", "pink", "transparent"]).optional(),
+      color: z.enum(["navy", "white", "slate", "pink", "blue", "purple", "transparent"]).optional(),
       variant: z.enum(["default", "card"]).optional(),
       layout: layoutSchema.optional(),
       blocks: z.array(contentBlockSchema).optional(),
@@ -106,7 +106,7 @@ const pages = defineCollection({
     sections: z
       .array(
         z.object({
-          color: z.enum(["navy", "cream", "white", "slate", "pink"]),
+          color: z.enum(["navy", "white", "slate", "pink", "blue", "purple"]),
           layout: layoutSchema.optional(),
           blocks: z.array(contentBlockSchema).optional(),
         }),

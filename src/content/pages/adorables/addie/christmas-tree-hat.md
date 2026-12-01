@@ -3,7 +3,7 @@ title: "Crochet Christmas Tree Hat"
 description: "A festive hat for any holiday occasion!"
 standalone: false
 sections:
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |

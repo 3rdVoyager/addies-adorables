@@ -3,7 +3,7 @@ title: "Crochet Snowman Hat"
 description: "A hat for those who love snow! $25."
 standalone: false
 sections:
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |

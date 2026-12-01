@@ -3,7 +3,7 @@ title: "Crochet Rose Keychain"
 description: "A little decoration for any bag! $5."
 standalone: false
 sections:
-  - color: cream
+  - color: pink
     blocks:
       - type: text
         text: |

@@ -3,7 +3,7 @@ title: "Crochet Horse Keychain"
 description: "A cute little companion to hang on any bag!"
 standalone: false
 sections:
-  - color: cream
+  - color: pink
     blocks:
       - type: text
         text: |

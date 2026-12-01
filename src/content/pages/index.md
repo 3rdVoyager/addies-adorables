@@ -21,7 +21,7 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Get an Adorable"
-  - color: cream
+  - color: blue
     blocks:
       - type: text
         text: |
@@ -55,7 +55,7 @@ sections:
       - type: button
         href: /adorables
         title: "Browse All Adorables"
-  - color: cream
+  - color: purple
     blocks:
       - type: text
         text: |
@@ -87,7 +87,7 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Start a Custom Order"
-  - color: cream
+  - color: white
     blocks:
       - type: text
         text: |
