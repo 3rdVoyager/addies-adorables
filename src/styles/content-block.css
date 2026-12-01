@@ -39,6 +39,12 @@
   background: var(--white);
 }
 
+.content-block-color--sage {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: #eef6ef;
+}
+
 .content-block-color--slate {
   padding: var(--space-lg);
   border-radius: var(--radius-lg);

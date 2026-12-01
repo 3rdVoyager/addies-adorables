@@ -10,7 +10,7 @@ sections:
           # Frequently Asked Questions
 
           Everything you need to know about ordering handmade adorables.
-  - color: white
+  - color: sage
     blocks:
       - type: text
         text: |

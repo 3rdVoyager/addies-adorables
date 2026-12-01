@@ -87,7 +87,7 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Start a Custom Order"
-  - color: white
+  - color: sage
     blocks:
       - type: text
         text: |

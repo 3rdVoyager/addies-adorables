@@ -3,7 +3,7 @@ title: "Crochet Bunny Plushie"
 description: "The perfect little companion for any occasion!"
 standalone: false
 sections:
-  - color: white
+  - color: sage
     blocks:
       - type: text
         text: |

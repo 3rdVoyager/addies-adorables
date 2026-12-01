@@ -10,7 +10,7 @@ sections:
           # Get an Adorable
 
           Every adorable can be made in any of your favorite colors. Tell us what you have in mind and we will make it just for you.
-  - color: white
+  - color: sage
     blocks:
       - type: text
         text: |

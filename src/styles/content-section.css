@@ -14,10 +14,6 @@
   color: var(--color-text-inverse);
 }
 
-.content-section--white {
-  background-color: #fffefa;
-}
-
 .content-section--slate {
   background-color: var(--slate-300);
 }
@@ -35,6 +31,10 @@
   background-color: #f3edff;
 }
 
+.content-section--sage {
+  background-color: #eef6ef;
+}
+
 .content-section--pink {
   background-image: repeating-linear-gradient(
     45deg,
@@ -48,15 +48,6 @@
     rgba(176, 63, 91, 0.065) 22px 24px,
     transparent 24px 44px
   );
-}
-
-.content-section--white:not(.content-section--home-hero) {
-  background-image: repeating-conic-gradient(
-    from 45deg,
-    rgba(31, 48, 64, 0.04) 0 25%,
-    transparent 0 50%
-  );
-  background-size: 56px 56px;
 }
 
 .content-section--blue:not(.content-section--home-hero) {
@@ -77,6 +68,15 @@
     transparent 22px 40px
   );
   background-size: 40px 40px;
+}
+
+.content-section--sage:not(.content-section--home-hero) {
+  background-image: repeating-conic-gradient(
+    from 45deg,
+    rgba(67, 117, 78, 0.04) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 56px 56px;
 }
 
 .content-section--navy:not(.content-section--home-hero) {
