@@ -1,6 +1,10 @@
 .content-section--home-hero {
   border-bottom-width: 4px;
+  min-height: min(42rem, 72vh);
+  align-content: center;
   justify-items: center;
+  gap: var(--space-md);
+  padding-block: clamp(4rem, 10vw, 8rem);
   text-align: center;
 }
 
@@ -10,21 +14,64 @@
 }
 
 .content-section--home-hero .markdown {
+  max-width: 42rem;
+}
+
+.content-section--home-hero .markdown {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
+.content-section--home-hero .markdown h1 {
+  max-width: 34rem;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+}
+
+.content-section--home-hero .markdown p {
+  max-width: 38rem;
+}
+
 .content-section--home-hero img {
   justify-self: center;
   align-self: center;
-  width: 20rem;
+  width: min(19rem, 70vw);
   height: auto;
+  padding: var(--space-sm);
+  border: 2px solid rgb(255 255 255 / 70%);
   border-radius: 2rem;
+  background: rgb(255 255 255 / 58%);
+  box-shadow: var(--shadow-xl);
 }
 
 .content-section--home-hero .button,
 .content-section--home-hero .button-link {
   justify-self: center;
+  white-space: nowrap;
+}
+
+@media (min-width: 651px) {
+  .content-section--home-hero {
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+  }
+
+  .content-section--home-hero > .content-block:not(:has(.button)) {
+    grid-column: 1 / -1;
+  }
+
+  .content-section--home-hero > .content-block:has(.button) {
+    width: fit-content;
+  }
+
+  .content-section--home-hero > .content-block:last-child:has(.button) .button {
+    border-color: var(--color-border-pink);
+    background: var(--white);
+    color: var(--navy-900);
+  }
+
+  .content-section--home-hero > .content-block:last-child:has(.button) .button:hover {
+    background: var(--pink-300);
+  }
 }

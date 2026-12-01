@@ -9,12 +9,23 @@
   margin-top: 0;
 }
 
+.content-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-content a.content-card-link:hover {
+  text-decoration: none;
+}
+
 .content-card {
   background-color: var(--color-surface);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
   padding: var(--space-lg);
+  height: 100%;
   transition: box-shadow var(--transition-fast), transform var(--transition-fast);
   display: flex;
   flex-direction: column;

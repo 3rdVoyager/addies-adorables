@@ -106,19 +106,19 @@
     --font-display: "Fredoka", sans-serif;
     --font-body: "Nunito Sans", sans-serif;
 
-    --text-eyebrow: 0.75rem;
-    --text-xs: 0.8125rem;
-    --text-sm: 0.9375rem;
-    --text-base: 1.0625rem;
-    --text-lg: 1.25rem;
-    --text-xl: 1.5rem;
-    --text-2xl: 2rem;
-    --text-3xl: 2.75rem;
-    --text-4xl: 3.5rem;
+    --text-eyebrow: 0.8125rem;
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+    --text-base: 1.125rem;
+    --text-lg: 1.3rem;
+    --text-xl: 1.7rem;
+    --text-2xl: 2.25rem;
+    --text-3xl: 3rem;
+    --text-4xl: 3.75rem;
 
     --leading-tight: 1.15;
     --leading-snug: 1.35;
-    --leading-normal: 1.6;
+    --leading-normal: 1.7;
     --tracking-wide: 0.18em;
     --tracking-normal: 0.01em;
 

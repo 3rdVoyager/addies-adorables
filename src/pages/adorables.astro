@@ -85,7 +85,6 @@ const sections = owners
 >
   <article class="page-content adorables-page makers-page">
     <header class="maker-intro">
-      <p class="maker-eyebrow">Adorables</p>
       <h1>Huggable friends, made by hand</h1>
       <p>
         Browse the collection and get to know the people behind each
@@ -109,20 +108,19 @@ const sections = owners
           </div>
           <div class="card-grid">
             {section.items.map((adorable) => (
-              <article class="content-card">
-                {adorable.image && (
-                    <img
-                      class="card-image"
-                      src={adorable.image}
-                      alt={adorable.data.title}
-                      loading="lazy"
-                    />
-                )}
-                <h3>
-                  <a href={`/${adorable.id}/`}>{adorable.data.title}</a>
-                </h3>
-                <p>{adorable.data.description}</p>
-              </article>
+              <a class="content-card-link" href={`/${adorable.id}/`}>
+                <article class="content-card">
+                  {adorable.image && (
+                      <img
+                        class="card-image"
+                        src={adorable.image}
+                        alt={adorable.data.title}
+                        loading="lazy"
+                      />
+                  )}
+                  <h3>{adorable.data.title}</h3>
+                </article>
+              </a>
             ))}
           </div>
         </section>

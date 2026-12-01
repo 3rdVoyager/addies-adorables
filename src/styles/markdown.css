@@ -1,3 +1,23 @@
+.markdown {
+  max-width: 68ch;
+}
+
+.markdown > * + * {
+  margin-top: var(--space-sm);
+}
+
+.markdown p {
+  max-width: 68ch;
+}
+
+.markdown h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.markdown h3 {
+  margin-bottom: var(--space-2xs);
+}
+
 .markdown > :first-child {
   margin-top: 0;
 }
@@ -15,4 +35,15 @@
 .markdown ul,
 .markdown ol {
   padding-left: var(--space-lg);
+}
+
+.markdown li + li {
+  margin-top: var(--space-2xs);
+}
+
+.markdown blockquote {
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-border-pink);
+  color: var(--color-text-muted);
+  font-style: italic;
 }
