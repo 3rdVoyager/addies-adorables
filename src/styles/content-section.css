@@ -9,15 +9,6 @@
   border-top: 0;
 }
 
-.content-section--navy {
-  background-color: var(--navy-900);
-  color: var(--color-text-inverse);
-}
-
-.content-section--slate {
-  background-color: var(--slate-300);
-}
-
 .content-section--pink,
 .content-section--home-hero {
   background-color: var(--cream-200);
@@ -77,15 +68,6 @@
     transparent 0 50%
   );
   background-size: 56px 56px;
-}
-
-.content-section--navy:not(.content-section--home-hero) {
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0 26px,
-    rgba(255, 253, 251, 0.055) 26px 28px,
-    transparent 28px 54px
-  );
 }
 
 .content-layout--1col {

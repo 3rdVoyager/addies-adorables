@@ -26,29 +26,10 @@
   transform: translateY(-2px);
 }
 
-.content-block-color--navy {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background: var(--navy-900);
-  color: var(--color-text-inverse);
-}
-
-.content-block-color--white {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-}
-
 .content-block-color--sage {
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: #eef6ef;
-}
-
-.content-block-color--slate {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background: var(--slate-300);
 }
 
 .content-block-color--pink {
