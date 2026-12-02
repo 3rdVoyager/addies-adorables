@@ -1,17 +1,8 @@
 ---
 title: "Crochet Yellow Tang"
+price: "$15"
 description: "A cute little fish that can travel out of water!"
+gallery:
+  - /assets/uploads/images/adorables/yellow-tang.webp
 standalone: false
-sections:
-  - color: blue
-    blocks:
-      - type: text
-        text: |
-          # Crochet Yellow Tang
-
-          A cute little fish that can travel out of water!
-      - type: image
-        src: /assets/uploads/images/adorables/yellow-tang.webp
-        alt: "Crochet Yellow Tang"
-        size: medium
 ---

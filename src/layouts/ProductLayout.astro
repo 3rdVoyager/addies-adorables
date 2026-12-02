@@ -1,0 +1,55 @@
+---
+import PageLayout from "./PageLayout.astro";
+import ContentSection from "../components/ContentSection.astro";
+import Gallery from "../components/Gallery.astro";
+import type { PageFrontmatter } from "../content.config";
+import "../styles/product.css";
+
+const {
+  frontmatter,
+  maker,
+} = Astro.props as {
+  frontmatter: PageFrontmatter;
+  maker?: string;
+};
+
+const gallery = frontmatter.gallery ?? [];
+---
+
+<PageLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+  standalone={frontmatter.standalone}
+>
+  <article class="product-page">
+    <header class="product-header">
+      <div class="product-intro">
+        {maker && <p class="product-maker-label">Made by {maker}</p>}
+        <h1>{frontmatter.title}</h1>
+        {frontmatter.description && <p>{frontmatter.description}</p>}
+        {frontmatter.price && <p class="product-price">{frontmatter.price}</p>}
+      </div>
+
+      {gallery.length > 0 && (
+        <Gallery
+          images={gallery}
+          size="large"
+          crop="square"
+          controls={gallery.length > 1}
+          indicators={gallery.length > 1}
+          alt={frontmatter.title}
+        />
+      )}
+    </header>
+
+    {
+      frontmatter.sections.map((section) => (
+        <ContentSection
+          color={section.color}
+          layout={section.layout}
+          blocks={section.blocks}
+        />
+      ))
+    }
+  </article>
+</PageLayout>

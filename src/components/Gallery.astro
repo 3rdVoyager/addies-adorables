@@ -11,6 +11,7 @@ const {
   autoScroll = false,
   autoScrollInterval = 5000,
   pauseOnHover = true,
+  alt = "",
 } = Astro.props;
 ---
 
@@ -24,5 +25,5 @@ const {
   data-interval={autoScrollInterval}
   data-pause-on-hover={pauseOnHover}
 >
-  {images.map((src) => <Image src={src} alt="" size="full" crop={crop} />)}
+  {images.map((src) => <Image src={src} alt={alt} size="full" crop={crop} />)}
 </div>

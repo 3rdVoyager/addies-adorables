@@ -1,11 +1,14 @@
 ---
 title: Crochet Mini Whale
 description: A cute little whale that can travel out of water!
-price: $5
+price: "$5"
+gallery:
+  - /assets/uploads/images/1000001477.jpeg
+  - /assets/uploads/images/1000001482.jpeg
+  - /assets/uploads/images/1000001485.jpeg
 standalone: false
 sections:
   - color: blue
-    layout: auto
     blocks:
       - images:
           - /assets/uploads/images/1000001477.jpeg
@@ -20,7 +23,8 @@ sections:
         autoScrollInterval: 5000
         pauseOnHover: true
         type: gallery
-      - text: >+
+      - type: text
+        text: >+
           **Color Choices**: Berry, Purple, Light Pink, Pale Pink, Blue, Mint,
           Furry Purple, Furry White  
 
@@ -29,6 +33,4 @@ sections:
 
           *All measurements are in inches and may vary from each item because
           they are handmade.*
-
-        type: text
 ---

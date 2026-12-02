@@ -1,17 +1,8 @@
 ---
 title: "Crochet Turtles"
-description: "Adorable little turtles for any nature lover!"
+price: "$15"
+description: "Adorable little turtles for any nature lover! Customizable shell colors and patterns."
+gallery:
+  - /assets/uploads/images/adorables/turtles.webp
 standalone: false
-sections:
-  - color: blue
-    blocks:
-      - type: text
-        text: |
-          # Crochet Turtles
-
-          Adorable little turtles for any nature lover! Customizable shell colors and patterns!
-      - type: image
-        src: /assets/uploads/images/adorables/turtles.webp
-        alt: "Crochet Turtles"
-        size: medium
 ---

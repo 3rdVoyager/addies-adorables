@@ -53,6 +53,13 @@
   margin-bottom: var(--space-3xs);
 }
 
+.content-card .card-price {
+  margin: 0;
+  color: var(--color-text-accent);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
 .content-card p:last-child {
   margin-bottom: 0;
 }

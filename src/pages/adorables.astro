@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
-import type { ContentBlock, ContentSection } from '../content.config';
 
 const owners = [
   {
@@ -31,40 +30,6 @@ const adorables = await getCollection('pages', (entry) => {
   );
 });
 
-function findFirstImageInBlocks(blocks: ContentBlock[] = []): string | undefined {
-  for (const block of blocks) {
-    if (block.type === 'image') {
-      return block.src;
-    }
-
-    if (block.type === 'gallery' && block.images.length > 0) {
-      return block.images[0];
-    }
-
-    if (block.type === 'block') {
-      const nestedImage = findFirstImageInBlocks(block.blocks);
-
-      if (nestedImage) {
-        return nestedImage;
-      }
-    }
-  }
-
-  return undefined;
-}
-
-function findFirstImage(sections: ContentSection[]): string | undefined {
-  for (const section of sections) {
-    const firstImage = findFirstImageInBlocks(section.blocks);
-
-    if (firstImage) {
-      return firstImage;
-    }
-  }
-
-  return undefined;
-}
-
 const sections = owners
   .map((owner) => ({
     ...owner,
@@ -73,7 +38,7 @@ const sections = owners
       .sort((first, second) => first.data.title.localeCompare(second.data.title))
       .map((adorable) => ({
         ...adorable,
-        image: findFirstImage(adorable.data.sections),
+        image: adorable.data.gallery?.[0],
       })),
   }))
   .filter((section) => section.items.length > 0);
@@ -119,6 +84,9 @@ const sections = owners
                       />
                   )}
                   <h3>{adorable.data.title}</h3>
+                  {adorable.data.price && (
+                    <p class="card-price">{adorable.data.price}</p>
+                  )}
                 </article>
               </a>
             ))}

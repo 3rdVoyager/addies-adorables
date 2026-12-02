@@ -1,17 +1,8 @@
 ---
 title: "Crochet Plunger Hat"
+price: "$20"
 description: "The perfect hat for a trip to the bathroom!"
+gallery:
+  - /assets/uploads/images/adorables/plunger-hat.webp
 standalone: false
-sections:
-  - color: purple
-    blocks:
-      - type: text
-        text: |
-          # Crochet Plunger Hat
-
-          The perfect hat for a trip to the bathroom!
-      - type: image
-        src: /assets/uploads/images/adorables/plunger-hat.webp
-        alt: "Crochet Plunger Hat"
-        size: medium
 ---

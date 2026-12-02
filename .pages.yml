@@ -252,6 +252,14 @@ content:
       - name: price
         label: Price
         type: string
+      - name: gallery
+        label: Product gallery
+        type: image
+        options:
+          media: images
+          multiple:
+            max: 20
+          unique: true
       - name: standalone
         label: Standalone page
         type: boolean
