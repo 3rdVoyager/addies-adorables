@@ -1,7 +1,6 @@
 ---
 title: "Home"
 description: "Handmade crafts, crocheted with care, made to bring a little more joy."
-standalone: false
 sections:
   - color: pink
     blocks:

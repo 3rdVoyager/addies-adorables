@@ -1,7 +1,6 @@
 ---
 title: "About"
 description: "Learn more about Addie's Adorables and the handmade crochet adorables she create."
-standalone: false
 sections:
   - color: blue
     blocks:

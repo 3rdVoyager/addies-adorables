@@ -1,16 +1,11 @@
 ---
 import headerData from "../data/header.json";
 
-interface Props {
-  standalone?: boolean;
-}
-
-const { standalone = false } = Astro.props;
 const { brand, navigation } = headerData;
 const currentPath = Astro.url.pathname;
 ---
 
-<header class:list={["site-header", { "site-header--standalone": standalone }]}>
+<header class="site-header">
   <div class="site-header__bar">
     <a class="site-brand" href="/">
       <img class="brand-logo" src="/assets/brand/logo.png" alt={brand.name} />
@@ -18,7 +13,7 @@ const currentPath = Astro.url.pathname;
     </a>
 
     {
-      !standalone && (
+      (
         <button
           class="nav-toggle"
           type="button"
@@ -37,7 +32,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   {
-    !standalone && (
+    (
       <>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <ul>

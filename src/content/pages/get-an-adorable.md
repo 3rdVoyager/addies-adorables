@@ -1,7 +1,6 @@
 ---
 title: "Get an Adorable"
 description: "Ask Addie to make an adorable in your favorite colors."
-standalone: false
 sections:
   - color: blue
     blocks:

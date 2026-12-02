@@ -53,7 +53,6 @@ export type PageFrontmatter = {
   description?: string;
   price?: string;
   gallery?: string[];
-  standalone: boolean;
   sections: ContentSection[];
 };
 
@@ -106,7 +105,6 @@ const pages = defineCollection({
     description: z.string().optional(),
     price: z.string().optional(),
     gallery: z.array(z.string()).optional(),
-    standalone: z.boolean().default(false),
     sections: z
       .array(
         z.object({

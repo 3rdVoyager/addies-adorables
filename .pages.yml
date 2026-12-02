@@ -219,10 +219,6 @@ content:
       - name: description
         label: Page description
         type: text
-      - name: standalone
-        label: Standalone page
-        type: boolean
-        default: false
       - name: sections
         label: Page sections
         component: section
@@ -260,10 +256,6 @@ content:
           multiple:
             max: 20
           unique: true
-      - name: standalone
-        label: Standalone page
-        type: boolean
-        default: false
       - name: sections
         label: Page sections
         component: section

@@ -4,5 +4,4 @@ description: "The perfect little companion for any occasion! Customizable bow an
 price: "$15"
 gallery:
   - /assets/uploads/images/adorables/bunny-plushie.webp
-standalone: false
 ---

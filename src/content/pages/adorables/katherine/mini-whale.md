@@ -6,7 +6,6 @@ gallery:
   - /assets/uploads/images/1000001477.jpeg
   - /assets/uploads/images/1000001482.jpeg
   - /assets/uploads/images/1000001485.jpeg
-standalone: false
 sections:
   - color: blue
     blocks:

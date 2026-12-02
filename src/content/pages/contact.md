@@ -1,7 +1,6 @@
 ---
 title: "Contact"
 description: "Get in touch to order an adorable or ask a question."
-standalone: false
 sections:
   - color: blue
     blocks:

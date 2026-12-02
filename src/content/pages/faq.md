@@ -1,7 +1,6 @@
 ---
 title: "FAQ"
 description: "Answers to common questions about ordering Addie's Adorables."
-standalone: false
 sections:
   - color: blue
     blocks:
