@@ -20,6 +20,16 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Get an Adorable"
+  - color: sage
+    blocks:
+      - type: text
+        text: |
+          ## About
+
+          Addie started crocheting as a way to unwind after a long day. What began as a quiet hobby quickly turned into something more when friends started asking for their own little handmade friends. Addie's Adorables was born from a love of handmade gifts and the belief that a single, small crocheted friend can bring a lot of joy.
+      - type: button
+        href: /about
+        title: "Learn More"
   - color: blue
     blocks:
       - type: text
@@ -28,29 +38,36 @@ sections:
 
           A few favorites to start with. Every item can be made in your colors.
       - type: block
-        variant: card
+        layout: 3cols
         blocks:
-          - type: text
-            text: |
-              ### [Crochet Bunny Plushie](/adorables/addie/bunny-plushie/)
+          - type: block
+            variant: card
+            blocks:
+              - type: text
+                text: |
+                  ### [Crochet Bunny Plushie](/adorables/addie/bunny-plushie/)
+              - type: image
+                src: /assets/uploads/images/adorables/bunny-plushie.webp
+                crop: square
+          - type: block
+            variant: card
+            blocks:
+              - type: text
+                text: |
+                  ### [Crochet Rose Keychain](/adorables/addie/rose-keychain/)
 
-              The perfect little companion for any occasion!
-      - type: block
-        variant: card
-        blocks:
-          - type: text
-            text: |
-              ### [Crochet Rose Keychain](/adorables/addie/rose-keychain/)
-
-              A little decoration for any bag!
-      - type: block
-        variant: card
-        blocks:
-          - type: text
-            text: |
-              ### [Crochet Turkey Hat](/adorables/addie/turkey-hat/)
-
-              A hilarious hat in honor of a very large and important meal!
+              - type: image
+                src: /assets/uploads/images/adorables/rose-keychain.webp
+                crop: square
+          - type: block
+            variant: card
+            blocks:
+              - type: text
+                text: |
+                  ### [Crochet Turkey Hat](/adorables/addie/turkey-hat/)
+              - type: image
+                src: /assets/uploads/images/adorables/turkey-hat.webp
+                crop: square
       - type: button
         href: /adorables
         title: "Browse All Adorables"
@@ -86,14 +103,4 @@ sections:
       - type: button
         href: /get-an-adorable
         title: "Start a Custom Order"
-  - color: sage
-    blocks:
-      - type: text
-        text: |
-          ## About
-
-          Addie started crocheting as a way to unwind after a long day. What began as a quiet hobby quickly turned into something more when friends started asking for their own little handmade friends. Addie's Adorables was born from a love of handmade gifts and the belief that a single, small crocheted friend can bring a lot of joy.
-      - type: button
-        href: /about
-        title: "Learn More"
 ---
