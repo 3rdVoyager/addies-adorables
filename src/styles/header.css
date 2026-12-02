@@ -128,6 +128,25 @@
     gap: clamp(12px, 2vw, 24px);
 }
 
+.header-cart {
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header-cart__count {
+    display: inline-grid;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    margin-left: 0.25rem;
+    padding-inline: 0.25rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-btn-primary-bg);
+    color: var(--navy-900);
+    font-size: var(--text-xs);
+}
+
 .main-nav__ctas {
     display: none;
 }

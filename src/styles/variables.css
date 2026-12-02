@@ -82,8 +82,8 @@
     --color-btn-primary-bg: var(--pink-400);
     --color-btn-primary-bg-hover: var(--pink-300);
     --color-btn-primary-text: var(--navy-900);
-    --color-btn-secondary-bg: transparent;
-    --color-btn-secondary-bg-hover: var(--navy-700);
+    --color-btn-secondary-bg: var(--navy-700);
+    --color-btn-secondary-bg-hover: var(--navy-900);
     --color-btn-secondary-text: var(--cream-50);
     --color-btn-secondary-border: rgba(255, 253, 251, 0.55);
 

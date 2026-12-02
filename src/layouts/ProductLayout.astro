@@ -8,10 +8,8 @@ import "../styles/product.css";
 const PLACEHOLDER_IMAGE =
   "https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon";
 
-const {
-  frontmatter,
-  maker,
-} = Astro.props as {
+const { productId, frontmatter, maker } = Astro.props as {
+  productId: string;
   frontmatter: PageFrontmatter;
   maker?: string;
 };
@@ -32,6 +30,17 @@ const gallery = frontmatter.gallery?.length
         <h1>{frontmatter.title}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
         {frontmatter.price && <p class="product-price">{frontmatter.price}</p>}
+        <button
+          class="button product-add-to-cart"
+          type="button"
+          data-cart-add
+          data-cart-id={productId}
+          data-cart-title={frontmatter.title}
+          data-cart-price={frontmatter.price ?? "0"}
+          data-cart-image={frontmatter.gallery?.[0] ?? ""}
+        >
+          Add to cart
+        </button>
       </div>
 
       {gallery.length > 0 && (

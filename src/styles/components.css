@@ -60,6 +60,10 @@
   font-weight: 700;
 }
 
+.card-add-to-cart {
+  margin-top: auto;
+}
+
 .content-card p:last-child {
   margin-bottom: 0;
 }

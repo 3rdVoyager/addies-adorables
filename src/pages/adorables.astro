@@ -76,20 +76,31 @@ const sections = owners
           </div>
           <div class="card-grid">
             {section.items.map((adorable) => (
-              <a class="content-card-link" href={`/${adorable.id}/`}>
-                <article class="content-card">
+              <article class="content-card">
+                <a class="content-card-link" href={`/${adorable.id}/`}>
                   <img
-                        class="card-image"
-                        src={adorable.image}
-                        alt={adorable.data.title}
-                        loading="lazy"
+                    class="card-image"
+                    src={adorable.image}
+                    alt={adorable.data.title}
+                    loading="lazy"
                   />
                   <h3>{adorable.data.title}</h3>
                   {adorable.data.price && (
                     <p class="card-price">{adorable.data.price}</p>
                   )}
-                </article>
-              </a>
+                </a>
+                <button
+                  class="button card-add-to-cart"
+                  type="button"
+                  data-cart-add
+                  data-cart-id={adorable.id}
+                  data-cart-title={adorable.data.title}
+                  data-cart-price={adorable.data.price ?? "0"}
+                  data-cart-image={adorable.image}
+                >
+                  Add to cart
+                </button>
+              </article>
             ))}
           </div>
         </section>

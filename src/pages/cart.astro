@@ -1,0 +1,37 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/cart.css";
+---
+
+<PageLayout
+  pageTitle="Your Cart"
+  description="Review the adorables you would like to order."
+>
+  <article class="cart-page" data-cart-page>
+    <header class="cart-page__header">
+      <p class="cart-page__eyebrow">Your selections</p>
+      <h1>Your Cart</h1>
+      <p>Review your adorables before you place an order.</p>
+    </header>
+
+    <div class="cart-page__content">
+      <div class="cart-empty" data-cart-empty hidden>
+        <h2>Your cart is empty</h2>
+        <p>Add an adorable to get started.</p>
+        <a class="button" href="/adorables">Browse Adorables</a>
+      </div>
+
+      <div class="cart-items" data-cart-items hidden></div>
+
+      <aside class="cart-summary">
+        <h2>Summary</h2>
+        <div class="cart-summary__row">
+          <span>Subtotal</span>
+          <strong data-cart-subtotal>$0.00</strong>
+        </div>
+        <p>Shipping and final order details will be arranged separately.</p>
+        <a class="button button--secondary" href="/adorables">Continue browsing</a>
+      </aside>
+    </div>
+  </article>
+</PageLayout>

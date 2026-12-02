@@ -13,6 +13,7 @@ export async function getStaticPaths() {
         slug: page.id,
       },
       props: {
+        productId: page.id,
         frontmatter: page.data,
         isAdorable: page.id.startsWith("adorables/"),
         maker:

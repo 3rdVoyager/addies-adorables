@@ -43,6 +43,10 @@
   font-weight: 600;
 }
 
+.product-add-to-cart {
+  margin-top: var(--space-xs);
+}
+
 .product-header .gallery {
   width: 100%;
   max-width: 38rem;

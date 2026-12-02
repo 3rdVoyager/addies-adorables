@@ -50,6 +50,9 @@ const currentPath = Astro.url.pathname;
                 <a class="header-cta" href={cta.href}>{cta.label}</a>
               ))
             }
+            <a class="header-cta" href="/cart">
+              Cart <span data-cart-count hidden>0</span>
+            </a>
           </div>
         </nav>
 
@@ -59,6 +62,9 @@ const currentPath = Astro.url.pathname;
               <a class="header-cta" href={cta.href}>{cta.label}</a>
             ))
           }
+          <a class="header-cart" href="/cart">
+            Cart <span class="header-cart__count" data-cart-count hidden>0</span>
+          </a>
         </div>
       </>
     )
