@@ -89,17 +89,29 @@ const sections = owners
                     <p class="card-price">{adorable.data.price}</p>
                   )}
                 </a>
-                <button
-                  class="button card-add-to-cart"
-                  type="button"
-                  data-cart-add
-                  data-cart-id={adorable.id}
-                  data-cart-title={adorable.data.title}
-                  data-cart-price={adorable.data.price ?? "0"}
-                  data-cart-image={adorable.image}
-                >
-                  Add to cart
-                </button>
+                <div class="cart-product-actions" data-cart-product>
+                  {adorable.data.colors?.length && (
+                    <label class="cart-color">
+                      <span>Color</span>
+                      <select data-cart-color aria-label={`Color for ${adorable.data.title}`}>
+                        {adorable.data.colors.map((color) => (
+                          <option value={color}>{color}</option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <button
+                    class="button card-add-to-cart"
+                    type="button"
+                    data-cart-add
+                    data-cart-id={adorable.id}
+                    data-cart-title={adorable.data.title}
+                    data-cart-price={adorable.data.price ?? "0"}
+                    data-cart-image={adorable.image}
+                  >
+                    Add to cart
+                  </button>
+                </div>
               </article>
             ))}
           </div>

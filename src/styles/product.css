@@ -47,6 +47,10 @@
   margin-top: var(--space-xs);
 }
 
+.product-intro .cart-product-actions {
+  justify-items: start;
+}
+
 .product-header .gallery {
   width: 100%;
   max-width: 38rem;

@@ -26,9 +26,21 @@ function parsePrice(price) {
   return Number.isFinite(numericPrice) ? numericPrice : 0;
 }
 
+function getCartItem(item) {
+  return {
+    id: item.id,
+    color: item.color || "",
+  };
+}
+
 function addToCart(item) {
   const items = readCart();
-  const existingItem = items.find((cartItem) => cartItem.id === item.id);
+  const selectedItem = getCartItem(item);
+  const existingItem = items.find(
+    (cartItem) =>
+      cartItem.id === selectedItem.id &&
+      (cartItem.color || "") === selectedItem.color,
+  );
 
   if (existingItem) {
     existingItem.quantity += 1;
@@ -38,6 +50,7 @@ function addToCart(item) {
       title: item.title,
       price: parsePrice(item.price),
       image: item.image || "",
+      ...(selectedItem.color ? { color: selectedItem.color } : {}),
       quantity: 1,
     });
   }
@@ -45,9 +58,11 @@ function addToCart(item) {
   saveCart(items);
 }
 
-function changeQuantity(id, amount) {
+function changeQuantity(id, amount, color = "") {
   const items = readCart();
-  const item = items.find((cartItem) => cartItem.id === id);
+  const item = items.find(
+    (cartItem) => cartItem.id === id && (cartItem.color || "") === color,
+  );
 
   if (!item) return;
 
@@ -55,8 +70,12 @@ function changeQuantity(id, amount) {
   saveCart(items.filter((cartItem) => cartItem.quantity > 0));
 }
 
-function removeFromCart(id) {
-  saveCart(readCart().filter((item) => item.id !== id));
+function removeFromCart(id, color = "") {
+  saveCart(
+    readCart().filter(
+      (item) => item.id !== id || (item.color || "") !== color,
+    ),
+  );
 }
 
 function formatPrice(price) {
@@ -73,7 +92,7 @@ function getOrderEmail(items) {
   );
   const itemLines = items.map(
     (item) =>
-      `${item.title} — Quantity: ${item.quantity} — ${formatPrice(item.price * item.quantity)}`,
+      `${item.title}${item.color ? ` (${item.color})` : ""} — Quantity: ${item.quantity} — ${formatPrice(item.price * item.quantity)}`,
   );
 
   return [
@@ -101,11 +120,15 @@ function updateCartCounts(items = readCart()) {
 }
 
 function getCartItemFromElement(element) {
+  const product = element.closest("[data-cart-product]");
+  const color = product?.querySelector("[data-cart-color]")?.value || "";
+
   return {
     id: element.dataset.cartId,
     title: element.dataset.cartTitle,
     price: element.dataset.cartPrice,
     image: element.dataset.cartImage,
+    color,
   };
 }
 
@@ -160,12 +183,13 @@ function setupCartPage() {
           <div class="cart-item__details">
             <h2>${item.title}</h2>
             <p>${formatPrice(item.price)} each</p>
+            ${item.color ? `<p>Color: ${item.color}</p>` : ""}
           </div>
           <div class="cart-item__controls">
-            <button type="button" data-cart-decrement="${item.id}" aria-label="Remove one ${item.title}">−</button>
+            <button type="button" data-cart-decrement="${item.id}" data-cart-color="${item.color || ""}" aria-label="Remove one ${item.title}">−</button>
             <span aria-label="Quantity">${item.quantity}</span>
-            <button type="button" data-cart-increment="${item.id}" aria-label="Add one ${item.title}">+</button>
-            <button class="cart-item__remove" type="button" data-cart-remove="${item.id}">Remove</button>
+            <button type="button" data-cart-increment="${item.id}" data-cart-color="${item.color || ""}" aria-label="Add one ${item.title}">+</button>
+            <button class="cart-item__remove" type="button" data-cart-remove="${item.id}" data-cart-color="${item.color || ""}">Remove</button>
           </div>
           <strong class="cart-item__total">${formatPrice(item.price * item.quantity)}</strong>
         `;
@@ -182,12 +206,14 @@ function setupCartPage() {
     const button = event.target.closest("button");
     if (!button) return;
 
+    const color = button.dataset.cartColor || "";
+
     if (button.dataset.cartIncrement) {
-      changeQuantity(button.dataset.cartIncrement, 1);
+      changeQuantity(button.dataset.cartIncrement, 1, color);
     } else if (button.dataset.cartDecrement) {
-      changeQuantity(button.dataset.cartDecrement, -1);
+      changeQuantity(button.dataset.cartDecrement, -1, color);
     } else if (button.dataset.cartRemove) {
-      removeFromCart(button.dataset.cartRemove);
+      removeFromCart(button.dataset.cartRemove, color);
     }
   });
 
