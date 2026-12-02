@@ -1,5 +1,5 @@
 ---
-title: "Crochet Christmas Tree Hat"
+title: "Christmas Tree Hat"
 price: "$25"
 description: "A festive hat for any holiday occasion!"
 gallery:

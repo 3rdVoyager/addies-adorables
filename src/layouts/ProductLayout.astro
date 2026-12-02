@@ -5,6 +5,9 @@ import Gallery from "../components/Gallery.astro";
 import type { PageFrontmatter } from "../content.config";
 import "../styles/product.css";
 
+const PLACEHOLDER_IMAGE =
+  "https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon";
+
 const {
   frontmatter,
   maker,
@@ -13,7 +16,9 @@ const {
   maker?: string;
 };
 
-const gallery = frontmatter.gallery ?? [];
+const gallery = frontmatter.gallery?.length
+  ? frontmatter.gallery
+  : [PLACEHOLDER_IMAGE];
 ---
 
 <PageLayout

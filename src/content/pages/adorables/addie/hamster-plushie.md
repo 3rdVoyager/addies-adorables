@@ -1,5 +1,5 @@
 ---
-title: "Crochet Hamster Plushie"
+title: "Hamster Plushie"
 price: "$15"
 description: "A chubby plushie for any rodent lover! Customizable base colors."
 gallery:

@@ -1,5 +1,5 @@
 ---
-title: "Crochet Turtles"
+title: "Turtle"
 price: "$15"
 description: "Adorable little turtles for any nature lover! Customizable shell colors and patterns."
 gallery:

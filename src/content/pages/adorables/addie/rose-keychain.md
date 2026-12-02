@@ -1,5 +1,5 @@
 ---
-title: "Crochet Rose Keychain"
+title: "Rose Keychain"
 description: "A little decoration for any bag! Customizable rose color."
 price: "$5"
 gallery:

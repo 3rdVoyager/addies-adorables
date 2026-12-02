@@ -1,5 +1,5 @@
 ---
-title: "Crochet Snowman Hat"
+title: "Snowman Hat"
 description: "A hat for those who love snow! Customizable hat and scarf colors."
 price: "$25"
 gallery:

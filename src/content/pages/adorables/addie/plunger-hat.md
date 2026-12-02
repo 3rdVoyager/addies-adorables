@@ -1,5 +1,5 @@
 ---
-title: "Crochet Plunger Hat"
+title: "Plunger Hat"
 price: "$20"
 description: "The perfect hat for a trip to the bathroom!"
 gallery:

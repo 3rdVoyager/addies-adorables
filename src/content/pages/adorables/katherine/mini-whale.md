@@ -1,5 +1,5 @@
 ---
-title: Crochet Mini Whale
+title: Mini Whale
 description: A cute little whale that can travel out of water!
 price: "$5"
 gallery:

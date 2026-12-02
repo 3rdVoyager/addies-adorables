@@ -2,6 +2,9 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
 
+const PLACEHOLDER_IMAGE =
+  'https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon';
+
 const owners = [
   {
     directory: 'addie',
@@ -14,7 +17,7 @@ const owners = [
     directory: 'katherine',
     name: 'Katherine',
     heading: "Katherine's Kreations",
-    description: 'A collection of thoughtful crochet creations made by Katherine.',
+    description: 'A collection of crochet creations made by Katherine.',
     initials: 'K',
   },
 ];
@@ -38,7 +41,7 @@ const sections = owners
       .sort((first, second) => first.data.title.localeCompare(second.data.title))
       .map((adorable) => ({
         ...adorable,
-        image: adorable.data.gallery?.[0],
+        image: adorable.data.gallery?.[0] ?? PLACEHOLDER_IMAGE,
       })),
   }))
   .filter((section) => section.items.length > 0);
@@ -75,14 +78,12 @@ const sections = owners
             {section.items.map((adorable) => (
               <a class="content-card-link" href={`/${adorable.id}/`}>
                 <article class="content-card">
-                  {adorable.image && (
-                      <img
+                  <img
                         class="card-image"
                         src={adorable.image}
                         alt={adorable.data.title}
                         loading="lazy"
-                      />
-                  )}
+                  />
                   <h3>{adorable.data.title}</h3>
                   {adorable.data.price && (
                     <p class="card-price">{adorable.data.price}</p>
