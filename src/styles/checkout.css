@@ -1,11 +1,8 @@
 .checkout-page {
-  max-width: 78rem;
-  margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
 }
 
 .checkout-page__header {
-  max-width: 44rem;
   margin-bottom: var(--space-xl);
 }
 
