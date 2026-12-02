@@ -19,9 +19,21 @@ const { brand, navigation } = headerData;
       <h2>Explore</h2>
       <nav aria-label="Footer navigation">
         <ul>
-          {navigation.navLinks.map((link) => (
+          {navigation.navLinks
+            .filter((link) => ["Home", "About", "FAQ"].includes(link.label))
+            .map((link) => (
             <li><a href={link.href}>{link.label}</a></li>
-          ))}
+            ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__column">
+      <h2>Get started</h2>
+      <nav aria-label="Getting started">
+        <ul>
+          <li><a href="/get-an-adorable">Get an Adorable</a></li>
+          <li><a href="/adorables">Browse Adorables</a></li>
         </ul>
       </nav>
     </div>
