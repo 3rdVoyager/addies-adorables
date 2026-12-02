@@ -4,11 +4,6 @@ media:
     input: public/assets/uploads/images
     output: /assets/uploads/images
     categories: [image]
-  - name: brand
-    label: Brand assets
-    input: public/assets/brand
-    output: /assets/brand
-    categories: [image]
 
 components:
   text:
@@ -248,6 +243,10 @@ content:
       - name: price
         label: Price
         type: string
+      - name: colors
+        label: Color options
+        type: string
+        list: true
       - name: gallery
         label: Product gallery
         type: image
@@ -275,10 +274,6 @@ content:
         fields:
           - name: name
             label: Name
-            type: string
-            required: true
-          - name: mark
-            label: Brand mark
             type: string
             required: true
       - name: navigation
