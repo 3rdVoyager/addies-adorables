@@ -1,0 +1,68 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/checkout.css";
+---
+
+<PageLayout
+  pageTitle="Checkout"
+  description="Prepare an order email for Addie's Adorables."
+>
+  <article class="checkout-page" data-checkout-page>
+    <header class="checkout-page__header">
+      <p class="checkout-page__eyebrow">Almost there</p>
+      <h1>Prepare Your Order</h1>
+      <p>
+        Review the details below, then copy the email or open it in your email
+        app to send your order request.
+      </p>
+    </header>
+
+    <div class="checkout-empty" data-checkout-empty hidden>
+      <h2>Your cart is empty</h2>
+      <p>Add an adorable before preparing an order.</p>
+      <a class="button" href="/adorables">Browse Adorables</a>
+    </div>
+
+    <div class="checkout-content" data-checkout-content hidden>
+      <section class="checkout-order">
+        <h2>Order summary</h2>
+        <ul class="checkout-order__items" data-checkout-items></ul>
+        <div class="checkout-order__total">
+          <span>Subtotal</span>
+          <strong data-checkout-subtotal>$0.00</strong>
+        </div>
+      </section>
+
+      <section class="checkout-email">
+        <div class="checkout-email__header">
+          <div>
+            <h2>Email details</h2>
+            <p>Send this message to <strong data-checkout-recipient></strong>.</p>
+          </div>
+          <button class="button" type="button" data-copy-email>Copy email</button>
+        </div>
+
+        <dl class="checkout-email__fields">
+          <div>
+            <dt>To</dt>
+            <dd data-checkout-recipient></dd>
+          </div>
+          <div>
+            <dt>Subject</dt>
+            <dd data-checkout-subject></dd>
+          </div>
+        </dl>
+
+        <label class="checkout-email__message">
+          Message
+          <textarea data-checkout-message readonly></textarea>
+        </label>
+
+        <a class="button button--secondary" data-checkout-email href="mailto:">
+          Open in email app
+        </a>
+      </section>
+    </div>
+
+  </article>
+</PageLayout>
