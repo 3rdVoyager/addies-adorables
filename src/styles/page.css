@@ -19,7 +19,6 @@
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
-  border-bottom: 2px solid var(--color-border);
   text-align: center;
 }
 
