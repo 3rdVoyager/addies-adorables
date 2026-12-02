@@ -1,0 +1,40 @@
+---
+import headerData from "../data/header.json";
+
+const year = new Date().getFullYear();
+const { brand, navigation } = headerData;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="/" aria-label={`${brand.name} home`}>
+        <img src="/assets/brand/logo.png" alt="" />
+        <span>{brand.name}</span>
+      </a>
+      <p>Handmade crochet friends and gifts, made with care.</p>
+    </div>
+
+    <div class="site-footer__column">
+      <h2>Explore</h2>
+      <nav aria-label="Footer navigation">
+        <ul>
+          {navigation.navLinks.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__column">
+      <h2>Need a little something special?</h2>
+      <p>Find an adorable or request a custom creation made just for you.</p>
+      <a class="site-footer__cta" href="/get-an-adorable">Start a custom order</a>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <p>© {year} {brand.name}. Handmade with care.</p>
+    <a href="/contact">Contact us</a>
+  </div>
+</footer>

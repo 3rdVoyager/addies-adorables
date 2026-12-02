@@ -1,0 +1,111 @@
+.site-footer {
+  border-top: 4px solid var(--color-border-pink);
+  background: var(--color-footer-bg);
+  color: var(--color-text-inverse);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.7fr) minmax(14rem, 1fr);
+  gap: var(--space-2xl);
+  margin: 0 auto;
+  padding: var(--space-2xl) clamp(1.25rem, 5vw, 4rem);
+}
+
+.site-footer__brand {
+  max-width: 22rem;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer__logo img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+
+.site-footer p {
+  color: var(--color-text-inverse-muted);
+  line-height: var(--leading-normal);
+}
+
+.site-footer__column h2 {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-inverse);
+  font-size: var(--text-base);
+}
+
+.site-footer ul {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--color-text-inverse-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-link-inverse);
+}
+
+.site-footer__cta {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-border-pink);
+  border-radius: var(--radius-md);
+  color: var(--color-text-inverse) !important;
+  font-weight: 700;
+}
+
+.site-footer__cta:hover,
+.site-footer__cta:focus-visible {
+  background: var(--color-btn-primary-bg-hover);
+  color: var(--navy-900) !important;
+}
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: 0 auto;
+  padding: var(--space-md) clamp(1.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-border-inverse);
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.site-footer__bottom a {
+  align-self: center;
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 700px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+}
