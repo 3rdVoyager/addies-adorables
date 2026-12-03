@@ -1,6 +1,6 @@
 ---
 title: Hanging Plant
-price: "15"
+price: $15
 gallery:
-  - /assets/uploads/images/hanging-plant-vertical (1).webp
+  - /assets/uploads/images/Gemini_Generated_Image_xhvykwxhvykwxhvy.webp
 ---

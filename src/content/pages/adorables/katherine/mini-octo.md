@@ -18,6 +18,14 @@ variants:
       - Blue
       - Mint
       - White
+  - name: Keychain
+    options:
+      - Add Keychain
+      - No Keychain
+  - name: Bead
+    options:
+      - Add matching colored bead
+      - No Bead
 gallery:
   - /assets/uploads/images/IMG_5337.jpeg
   - /assets/uploads/images/IMG_5341.jpeg

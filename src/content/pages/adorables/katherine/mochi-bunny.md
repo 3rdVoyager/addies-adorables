@@ -17,6 +17,14 @@ variants:
       - Berry
       - Light Pink
       - Purple
+  - name: Nose/Mouth
+    options:
+      - X-shaped nose/mouth
+      - T-shaped nose/mouth
+  - name: Whiskers
+    options:
+      - Add whiskers
+      - No whiskers
 gallery:
   - /assets/uploads/images/IMG_3556.jpeg
   - /assets/uploads/images/IMG_3555.jpeg
