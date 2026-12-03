@@ -8,8 +8,10 @@ description: >
   All measurements are in inches and may vary from each item because they are
   handmade.
 price: $10
-colors:
-  - Light Pink
+variants:
+  - name: Color
+    options:
+      - Light Pink
 gallery:
   - /assets/uploads/images/1000001516.jpeg
 ---

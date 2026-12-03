@@ -8,14 +8,16 @@ description: >-
 
   All measurents are in inches and may vary because each item is handmade.
 price: $1
-colors:
-  - Berry
-  - Light Pink
-  - Pale Pink
-  - Purple
-  - Blue
-  - Mint
-  - White
+variants:
+  - name: Color
+    options:
+      - Berry
+      - Light Pink
+      - Pale Pink
+      - Purple
+      - Blue
+      - Mint
+      - White
 gallery:
   - /assets/uploads/images/IMG_5337.jpeg
   - /assets/uploads/images/IMG_5341.jpeg

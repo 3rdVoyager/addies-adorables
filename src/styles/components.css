@@ -70,14 +70,14 @@
   margin-top: auto;
 }
 
-.cart-color {
+.cart-variant {
   display: grid;
   gap: var(--space-3xs);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
 
-.cart-color select {
+.cart-variant select {
   min-width: 0;
   padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--color-border-strong);

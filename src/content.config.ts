@@ -52,7 +52,10 @@ export type PageFrontmatter = {
   title: string;
   description?: string;
   price?: string;
-  colors?: string[];
+  variants?: {
+    name: string;
+    options: string[];
+  }[];
   gallery?: string[];
   sections: ContentSection[];
 };
@@ -105,7 +108,14 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     price: z.string().optional(),
-    colors: z.array(z.string()).optional(),
+    variants: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          options: z.array(z.string().min(1)).min(1),
+        }),
+      )
+      .optional(),
     gallery: z.array(z.string()).optional(),
     sections: z
       .array(

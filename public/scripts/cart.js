@@ -26,20 +26,29 @@ function parsePrice(price) {
   return Number.isFinite(numericPrice) ? numericPrice : 0;
 }
 
-function getCartItem(item) {
-  return {
-    id: item.id,
-    color: item.color || "",
-  };
+function getVariantKey(variants = {}) {
+  return JSON.stringify(
+    Object.entries(variants).sort(([firstName], [secondName]) =>
+      firstName.localeCompare(secondName),
+    ),
+  );
+}
+
+function getItemVariants(item) {
+  if (item.variants && typeof item.variants === "object") {
+    return item.variants;
+  }
+
+  return item.color ? { Color: item.color } : {};
 }
 
 function addToCart(item) {
   const items = readCart();
-  const selectedItem = getCartItem(item);
+  const selectedVariants = getItemVariants(item);
   const existingItem = items.find(
     (cartItem) =>
-      cartItem.id === selectedItem.id &&
-      (cartItem.color || "") === selectedItem.color,
+      cartItem.id === item.id &&
+      getVariantKey(getItemVariants(cartItem)) === getVariantKey(selectedVariants),
   );
 
   if (existingItem) {
@@ -50,7 +59,9 @@ function addToCart(item) {
       title: item.title,
       price: parsePrice(item.price),
       image: item.image || "",
-      ...(selectedItem.color ? { color: selectedItem.color } : {}),
+      ...(Object.keys(selectedVariants).length
+        ? { variants: selectedVariants }
+        : {}),
       quantity: 1,
     });
   }
@@ -58,10 +69,12 @@ function addToCart(item) {
   saveCart(items);
 }
 
-function changeQuantity(id, amount, color = "") {
+function changeQuantity(id, amount, variants = {}) {
   const items = readCart();
   const item = items.find(
-    (cartItem) => cartItem.id === id && (cartItem.color || "") === color,
+    (cartItem) =>
+      cartItem.id === id &&
+      getVariantKey(getItemVariants(cartItem)) === getVariantKey(variants),
   );
 
   if (!item) return;
@@ -70,10 +83,12 @@ function changeQuantity(id, amount, color = "") {
   saveCart(items.filter((cartItem) => cartItem.quantity > 0));
 }
 
-function removeFromCart(id, color = "") {
+function removeFromCart(id, variants = {}) {
   saveCart(
     readCart().filter(
-      (item) => item.id !== id || (item.color || "") !== color,
+      (item) =>
+        item.id !== id ||
+        getVariantKey(getItemVariants(item)) !== getVariantKey(variants),
     ),
   );
 }
@@ -92,7 +107,7 @@ function getOrderEmail(items) {
   );
   const itemLines = items.map(
     (item) =>
-      `${item.title}${item.color ? ` (${item.color})` : ""} — Quantity: ${item.quantity} — ${formatPrice(item.price * item.quantity)}`,
+      `${item.title}${formatVariantLabel(item)} — Quantity: ${item.quantity} — ${formatPrice(item.price * item.quantity)}`,
   );
 
   return [
@@ -110,6 +125,15 @@ function getOrderEmail(items) {
   ].join("\n");
 }
 
+function formatVariantLabel(item) {
+  const variants = getItemVariants(item);
+  const labels = Object.entries(variants).map(
+    ([name, option]) => `${name}: ${option}`,
+  );
+
+  return labels.length ? ` (${labels.join(", ")})` : "";
+}
+
 function updateCartCounts(items = readCart()) {
   const count = getItemCount(items);
 
@@ -121,14 +145,18 @@ function updateCartCounts(items = readCart()) {
 
 function getCartItemFromElement(element) {
   const product = element.closest("[data-cart-product]");
-  const color = product?.querySelector("[data-cart-color]")?.value || "";
+  const variants = Object.fromEntries(
+    Array.from(product?.querySelectorAll("[data-cart-variant]") || []).map(
+      (select) => [select.dataset.cartVariant, select.value],
+    ),
+  );
 
   return {
     id: element.dataset.cartId,
     title: element.dataset.cartTitle,
     price: element.dataset.cartPrice,
     image: element.dataset.cartImage,
-    color,
+    variants,
   };
 }
 
@@ -173,7 +201,7 @@ function setupCartPage() {
     }
 
     itemList.replaceChildren(
-      ...items.map((item) => {
+      ...items.map((item, index) => {
         const row = document.createElement("article");
         row.className = "cart-item";
         row.innerHTML = `
@@ -183,13 +211,13 @@ function setupCartPage() {
           <div class="cart-item__details">
             <h2>${item.title}</h2>
             <p>${formatPrice(item.price)} each</p>
-            ${item.color ? `<p>Color: ${item.color}</p>` : ""}
+            ${formatVariantLabel(item) ? `<p>${formatVariantLabel(item).slice(2, -1)}</p>` : ""}
           </div>
           <div class="cart-item__controls">
-            <button type="button" data-cart-decrement="${item.id}" data-cart-color="${item.color || ""}" aria-label="Remove one ${item.title}">−</button>
+            <button type="button" data-cart-decrement="${index}" aria-label="Remove one ${item.title}">−</button>
             <span aria-label="Quantity">${item.quantity}</span>
-            <button type="button" data-cart-increment="${item.id}" data-cart-color="${item.color || ""}" aria-label="Add one ${item.title}">+</button>
-            <button class="cart-item__remove" type="button" data-cart-remove="${item.id}" data-cart-color="${item.color || ""}">Remove</button>
+            <button type="button" data-cart-increment="${index}" aria-label="Add one ${item.title}">+</button>
+            <button class="cart-item__remove" type="button" data-cart-remove="${index}">Remove</button>
           </div>
           <strong class="cart-item__total">${formatPrice(item.price * item.quantity)}</strong>
         `;
@@ -206,14 +234,15 @@ function setupCartPage() {
     const button = event.target.closest("button");
     if (!button) return;
 
-    const color = button.dataset.cartColor || "";
+    const item = readCart()[Number(button.dataset.cartIncrement ?? button.dataset.cartDecrement ?? button.dataset.cartRemove)];
+    if (!item) return;
 
     if (button.dataset.cartIncrement) {
-      changeQuantity(button.dataset.cartIncrement, 1, color);
+      changeQuantity(item.id, 1, getItemVariants(item));
     } else if (button.dataset.cartDecrement) {
-      changeQuantity(button.dataset.cartDecrement, -1, color);
+      changeQuantity(item.id, -1, getItemVariants(item));
     } else if (button.dataset.cartRemove) {
-      removeFromCart(button.dataset.cartRemove, color);
+      removeFromCart(item.id, getItemVariants(item));
     }
   });
 
@@ -247,7 +276,7 @@ function setupCheckoutPage() {
     itemList.replaceChildren(
       ...items.map((item) => {
         const row = document.createElement("li");
-        row.textContent = `${item.title} × ${item.quantity} — ${formatPrice(item.price * item.quantity)}`;
+        row.textContent = `${item.title}${formatVariantLabel(item)} × ${item.quantity} — ${formatPrice(item.price * item.quantity)}`;
         return row;
       }),
     );

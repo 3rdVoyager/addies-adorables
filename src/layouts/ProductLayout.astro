@@ -31,16 +31,19 @@ const gallery = frontmatter.gallery?.length
         {frontmatter.description && <p>{frontmatter.description}</p>}
         {frontmatter.price && <p class="product-price">{frontmatter.price}</p>}
         <div class="cart-product-actions" data-cart-product>
-          {frontmatter.colors?.length && (
-            <label class="cart-color">
-              <span>Color</span>
-              <select data-cart-color aria-label={`Color for ${frontmatter.title}`}>
-                {frontmatter.colors.map((color) => (
-                  <option value={color}>{color}</option>
+          {frontmatter.variants?.map((variant) => (
+            <label class="cart-variant">
+              <span>{variant.name}</span>
+              <select
+                data-cart-variant={variant.name}
+                aria-label={`${variant.name} for ${frontmatter.title}`}
+              >
+                {variant.options.map((option) => (
+                  <option value={option}>{option}</option>
                 ))}
               </select>
             </label>
-          )}
+          ))}
           <button
             class="button product-add-to-cart"
             type="button"

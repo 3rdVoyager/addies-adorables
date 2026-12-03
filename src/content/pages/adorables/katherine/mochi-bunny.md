@@ -11,10 +11,12 @@ description: >-
 
   Customisable face details! 
 price: $15
-colors:
-  - Berry
-  - Light Pink
-  - Purple
+variants:
+  - name: Color
+    options:
+      - Berry
+      - Light Pink
+      - Purple
 gallery:
   - /assets/uploads/images/IMG_3556.jpeg
   - /assets/uploads/images/IMG_3555.jpeg

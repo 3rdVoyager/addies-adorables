@@ -243,10 +243,22 @@ content:
       - name: price
         label: Price
         type: string
-      - name: colors
-        label: Color options
-        type: string
-        list: true
+      - name: variants
+        label: Product variants
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            label: Variant name
+            type: string
+            required: true
+          - name: options
+            label: Options
+            type: string
+            list: true
       - name: gallery
         label: Product gallery
         type: image

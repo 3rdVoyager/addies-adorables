@@ -90,16 +90,19 @@ const sections = owners
                   )}
                 </a>
                 <div class="cart-product-actions" data-cart-product>
-                  {adorable.data.colors?.length && (
-                    <label class="cart-color">
-                      <span>Color</span>
-                      <select data-cart-color aria-label={`Color for ${adorable.data.title}`}>
-                        {adorable.data.colors.map((color) => (
-                          <option value={color}>{color}</option>
+                  {adorable.data.variants?.map((variant) => (
+                    <label class="cart-variant">
+                      <span>{variant.name}</span>
+                      <select
+                        data-cart-variant={variant.name}
+                        aria-label={`${variant.name} for ${adorable.data.title}`}
+                      >
+                        {variant.options.map((option) => (
+                          <option value={option}>{option}</option>
                         ))}
                       </select>
                     </label>
-                  )}
+                  ))}
                   <button
                     class="button card-add-to-cart"
                     type="button"
