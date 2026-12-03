@@ -155,6 +155,12 @@
   width: 100%;
 }
 
+.cart-summary .button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+
 .cart-empty {
   padding: var(--space-2xl) var(--space-lg);
   border: 2px dashed var(--color-border-strong);

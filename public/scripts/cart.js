@@ -234,7 +234,9 @@ function setupCartPage() {
 
     emptyState.hidden = hasItems;
     itemList.hidden = !hasItems;
-    checkoutLink.hidden = !hasItems;
+    checkoutLink.setAttribute("aria-disabled", String(!hasItems));
+    checkoutLink.tabIndex = hasItems ? 0 : -1;
+    checkoutLink.classList.toggle("button--disabled", !hasItems);
 
     if (!hasItems) {
       subtotal.textContent = formatPrice(0);
@@ -271,6 +273,12 @@ function setupCartPage() {
       items.reduce((total, item) => total + item.price * item.quantity, 0),
     );
   }
+
+  checkoutLink.addEventListener("click", (event) => {
+    if (checkoutLink.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+    }
+  });
 
   itemList.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -313,7 +321,10 @@ function setupCheckoutPage() {
     emptyState.hidden = hasItems;
     content.hidden = !hasItems;
 
-    if (!hasItems) return;
+    if (!hasItems) {
+      window.location.replace("/cart");
+      return;
+    }
 
     itemList.replaceChildren(
       ...items.map((item) => {
