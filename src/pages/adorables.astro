@@ -105,6 +105,9 @@ const sections = owners
                     data-cart-title={adorable.data.title}
                     data-cart-price={adorable.data.price ?? 0}
                     data-cart-image={adorable.image}
+                    data-cart-variant-options={JSON.stringify(
+                      adorable.data.variants ?? [],
+                    )}
                     data-cart-variants={JSON.stringify(
                       Object.fromEntries(
                         (adorable.data.variants ?? []).map((variant) => [

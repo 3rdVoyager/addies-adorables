@@ -67,6 +67,7 @@ const gallery = frontmatter.gallery?.length
             data-cart-title={frontmatter.title}
             data-cart-price={frontmatter.price ?? 0}
             data-cart-image={frontmatter.gallery?.[0] ?? ""}
+            data-cart-variant-options={JSON.stringify(frontmatter.variants ?? [])}
           >
             Add to cart
           </button>

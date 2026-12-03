@@ -84,6 +84,26 @@
   color: var(--color-text-muted);
 }
 
+.cart-item__variants {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.cart-item__variants .cart-variant {
+  flex: 1 1 12rem;
+  min-width: min(12rem, 100%);
+}
+
+.cart-item__variants .cart-variant select {
+  min-width: 0;
+  min-height: 2.5rem;
+}
+
 .cart-item__controls {
   display: flex;
   align-items: center;

@@ -64,6 +64,10 @@ function getVariantPriceTotal(variants) {
   );
 }
 
+function getBasePrice(item) {
+  return Number.isFinite(item.basePrice) ? item.basePrice : item.price;
+}
+
 function addToCart(item) {
   const items = readCart();
   const selectedVariants = getItemVariants(item);
@@ -79,8 +83,10 @@ function addToCart(item) {
     items.push({
       id: item.id,
       title: item.title,
+      basePrice: parsePrice(item.price),
       price: parsePrice(item.price) + getVariantPriceTotal(selectedVariants),
       image: item.image || "",
+      variantOptions: item.variantOptions || [],
       ...(Object.keys(selectedVariants).length
         ? { variants: selectedVariants }
         : {}),
@@ -113,6 +119,30 @@ function removeFromCart(id, variants = {}) {
         getVariantKey(getItemVariants(item)) !== getVariantKey(variants),
     ),
   );
+}
+
+function updateCartVariants(index, variants) {
+  const items = readCart();
+  const item = items[index];
+
+  if (!item) return;
+
+  item.variants = variants;
+  item.price = getBasePrice(item) + getVariantPriceTotal(variants);
+
+  const duplicateIndex = items.findIndex(
+    (cartItem, itemIndex) =>
+      itemIndex !== index &&
+      cartItem.id === item.id &&
+      getVariantKey(getItemVariants(cartItem)) === getVariantKey(variants),
+  );
+
+  if (duplicateIndex >= 0) {
+    items[duplicateIndex].quantity += item.quantity;
+    items.splice(index, 1);
+  }
+
+  saveCart(items);
 }
 
 function formatPrice(price) {
@@ -199,6 +229,7 @@ function getCartItemFromElement(element) {
     price: element.dataset.cartPrice,
     image: element.dataset.cartImage,
     variants,
+    variantOptions: JSON.parse(element.dataset.cartVariantOptions || "[]"),
   };
 }
 
@@ -217,6 +248,47 @@ function setupAddButtons() {
       }, 1200);
     });
   });
+}
+
+function renderCartVariants(item, index) {
+  if (!item.variantOptions?.length) return "";
+
+  const selectedVariants = getItemVariants(item);
+
+  return `
+    <div class="cart-item__variants">
+      ${item.variantOptions
+        .map((variant) => {
+          const selected = getVariantOption(selectedVariants[variant.name]);
+
+          return `
+            <label class="cart-variant">
+              <span>${variant.name}</span>
+              <select
+                data-cart-variant-index="${index}"
+                data-cart-variant-name="${variant.name}"
+                aria-label="${variant.name} for ${item.title}"
+              >
+                ${variant.options
+                  .map(
+                    (option) => `
+                      <option
+                        value="${option.name}"
+                        data-cart-option-price="${option.price ?? 0}"
+                        ${option.name === selected ? "selected" : ""}
+                      >
+                        ${option.name}${option.price ? ` (+${formatPrice(option.price)})` : ""}
+                      </option>
+                    `,
+                  )
+                  .join("")}
+              </select>
+            </label>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
 }
 
 function setupCartPage() {
@@ -255,7 +327,7 @@ function setupCartPage() {
           <div class="cart-item__details">
             <h2><a href="/${item.id}/">${item.title}</a></h2>
             <p>${formatPrice(item.price)} each</p>
-            ${formatVariantLabel(item) ? `<p>${formatVariantLabel(item).slice(2, -1)}</p>` : ""}
+            ${!item.variantOptions?.length && formatVariantLabel(item) ? `<p>${formatVariantLabel(item).slice(2, -1)}</p>` : ""}
           </div>
           <div class="cart-item__controls">
             <button type="button" data-cart-decrement="${index}" aria-label="Remove one ${item.title}">−</button>
@@ -264,6 +336,7 @@ function setupCartPage() {
             <button class="cart-item__remove" type="button" data-cart-remove="${index}">Remove</button>
           </div>
           <strong class="cart-item__total">${formatPrice(item.price * item.quantity)}</strong>
+          ${renderCartVariants(item, index)}
         `;
         return row;
       }),
@@ -294,6 +367,33 @@ function setupCartPage() {
     } else if (button.dataset.cartRemove) {
       removeFromCart(item.id, getItemVariants(item));
     }
+  });
+
+  itemList.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-cart-variant-index]");
+    if (!select) return;
+
+    const index = Number(select.dataset.cartVariantIndex);
+    const item = readCart()[index];
+    if (!item) return;
+
+    const row = select.closest(".cart-item");
+    const variants = Object.fromEntries(
+      Array.from(row.querySelectorAll("[data-cart-variant-name]")).map(
+        (variantSelect) => {
+          const option = variantSelect.selectedOptions[0];
+          return [
+            variantSelect.dataset.cartVariantName,
+            {
+              option: variantSelect.value,
+              price: option?.dataset.cartOptionPrice || 0,
+            },
+          ];
+        },
+      ),
+    );
+
+    updateCartVariants(index, variants);
   });
 
   window.addEventListener("cart:updated", renderCart);
