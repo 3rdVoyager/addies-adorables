@@ -11,7 +11,7 @@ price: $10
 variants:
   - name: Color
     options:
-      - Light Pink
+      - name: Light Pink
 gallery:
   - /assets/uploads/images/1000001516.jpeg
 ---

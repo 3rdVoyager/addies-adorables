@@ -10,14 +10,14 @@ price: $5
 variants:
   - name: Color
     options:
-      - Berry
-      - Purple
-      - Light Pink
-      - Pale Pink
-      - Blue
-      - Mint
-      - Furry Purple
-      - Furry White
+      - name: Berry
+      - name: Purple
+      - name: Light Pink
+      - name: Pale Pink
+      - name: Blue
+      - name: Mint
+      - name: Furry Purple
+      - name: Furry White
 gallery:
   - /assets/uploads/images/1000001477.jpeg
   - /assets/uploads/images/1000001478.jpeg

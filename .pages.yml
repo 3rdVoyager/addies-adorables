@@ -256,9 +256,21 @@ content:
             type: string
             required: true
           - name: options
-            label: Options
-            type: string
-            list: true
+            label: Variant options
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.name}"
+            fields:
+              - name: name
+                label: Option name
+                type: string
+                required: true
+              - name: price
+                label: Additional price
+                type: number
+                default: 0
       - name: gallery
         label: Product gallery
         type: image

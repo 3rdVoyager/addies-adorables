@@ -39,7 +39,12 @@ const gallery = frontmatter.gallery?.length
                 aria-label={`${variant.name} for ${frontmatter.title}`}
               >
                 {variant.options.map((option) => (
-                  <option value={option}>{option}</option>
+                  <option
+                    value={option.name}
+                    data-cart-option-price={option.price ?? 0}
+                  >
+                    {option.name}
+                  </option>
                 ))}
               </select>
             </label>

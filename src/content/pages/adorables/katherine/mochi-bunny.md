@@ -14,17 +14,17 @@ price: $15
 variants:
   - name: Color
     options:
-      - Berry
-      - Light Pink
-      - Purple
+      - name: Berry
+      - name: Light Pink
+      - name: Purple
   - name: Nose/Mouth
     options:
-      - X-shaped nose/mouth
-      - T-shaped nose/mouth
+      - name: X-shaped nose/mouth
+      - name: T-shaped nose/mouth
   - name: Whiskers
     options:
-      - Add whiskers
-      - No whiskers
+      - name: Add whiskers
+      - name: No whiskers
 gallery:
   - /assets/uploads/images/IMG_3556.jpeg
   - /assets/uploads/images/IMG_3555.jpeg

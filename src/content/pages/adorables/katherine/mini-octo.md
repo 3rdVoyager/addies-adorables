@@ -11,21 +11,22 @@ price: $1
 variants:
   - name: Color
     options:
-      - Berry
-      - Light Pink
-      - Pale Pink
-      - Purple
-      - Blue
-      - Mint
-      - White
+      - name: Berry
+      - name: Light Pink
+      - name: Pale Pink
+      - name: Purple
+      - name: Blue
+      - name: Mint
+      - name: White
   - name: Keychain
     options:
-      - Add Keychain
-      - No Keychain
+      - name: Add Keychain
+      - name: No Keychain
   - name: Bead
     options:
-      - Add matching colored bead
-      - No Bead
+      - name: Add matching colored bead
+        price: 0.25
+      - name: No Bead
 gallery:
   - /assets/uploads/images/IMG_5337.jpeg
   - /assets/uploads/images/IMG_5341.jpeg

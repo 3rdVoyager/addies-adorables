@@ -28,18 +28,40 @@ function parsePrice(price) {
 
 function getVariantKey(variants = {}) {
   return JSON.stringify(
-    Object.entries(variants).sort(([firstName], [secondName]) =>
-      firstName.localeCompare(secondName),
-    ),
+    Object.entries(variants)
+      .sort(([firstName], [secondName]) => firstName.localeCompare(secondName))
+      .map(([name, selection]) => [name, getVariantOption(selection)]),
   );
+}
+
+function getVariantOption(selection) {
+  return typeof selection === "object" ? selection.option : selection;
+}
+
+function getVariantPrice(selection) {
+  return typeof selection === "object" ? parsePrice(selection.price) : 0;
 }
 
 function getItemVariants(item) {
   if (item.variants && typeof item.variants === "object") {
-    return item.variants;
+    return Object.fromEntries(
+      Object.entries(item.variants).map(([name, selection]) => [
+        name,
+        typeof selection === "object"
+          ? selection
+          : { option: selection, price: 0 },
+      ]),
+    );
   }
 
-  return item.color ? { Color: item.color } : {};
+  return item.color ? { Color: { option: item.color, price: 0 } } : {};
+}
+
+function getVariantPriceTotal(variants) {
+  return Object.values(variants).reduce(
+    (total, selection) => total + getVariantPrice(selection),
+    0,
+  );
 }
 
 function addToCart(item) {
@@ -57,7 +79,7 @@ function addToCart(item) {
     items.push({
       id: item.id,
       title: item.title,
-      price: parsePrice(item.price),
+      price: parsePrice(item.price) + getVariantPriceTotal(selectedVariants),
       image: item.image || "",
       ...(Object.keys(selectedVariants).length
         ? { variants: selectedVariants }
@@ -128,7 +150,7 @@ function getOrderEmail(items) {
 function formatVariantLabel(item) {
   const variants = getItemVariants(item);
   const labels = Object.entries(variants).map(
-    ([name, option]) => `${name}: ${option}`,
+    ([name, selection]) => `${name}: ${getVariantOption(selection)}`,
   );
 
   return labels.length ? ` (${labels.join(", ")})` : "";
@@ -145,11 +167,31 @@ function updateCartCounts(items = readCart()) {
 
 function getCartItemFromElement(element) {
   const product = element.closest("[data-cart-product]");
-  const variants = Object.fromEntries(
-    Array.from(product?.querySelectorAll("[data-cart-variant]") || []).map(
-      (select) => [select.dataset.cartVariant, select.value],
-    ),
+  const selects = Array.from(
+    product?.querySelectorAll("[data-cart-variant]") || [],
   );
+  let variants = {};
+
+  if (selects.length > 0) {
+    variants = Object.fromEntries(
+      selects.map((select) => {
+        const selectedOption = select.selectedOptions[0];
+        return [
+          select.dataset.cartVariant,
+          {
+            option: select.value,
+            price: selectedOption?.dataset.cartOptionPrice || 0,
+          },
+        ];
+      }),
+    );
+  } else if (element.dataset.cartVariants) {
+    try {
+      variants = JSON.parse(element.dataset.cartVariants);
+    } catch {
+      variants = {};
+    }
+  }
 
   return {
     id: element.dataset.cartId,

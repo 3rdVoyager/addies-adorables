@@ -72,19 +72,45 @@
 
 .cart-variant {
   display: grid;
-  gap: var(--space-3xs);
-  color: var(--color-text-muted);
+  gap: var(--space-2xs);
+  color: var(--color-text-heading);
   font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-normal);
 }
 
 .cart-variant select {
-  min-width: 0;
-  padding: var(--space-3xs) var(--space-xs);
+  width: 100%;
+  min-width: 12rem;
+  min-height: 2.75rem;
+  appearance: none;
+  padding: var(--space-2xs) 2.5rem var(--space-2xs) var(--space-sm);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 6 4.5 4 4.5-4' stroke='%2359677f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right var(--space-sm) center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
   color: var(--color-text-body);
   font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.cart-variant select:hover {
+  border-color: var(--color-border-pink);
+  background-color: var(--color-surface-alt);
+}
+
+.cart-variant select:focus-visible {
+  border-color: var(--color-border-pink);
+  box-shadow: 0 0 0 3px rgb(200 117 134 / 20%);
+  outline: 0;
 }
 
 .content-card p:last-child {
