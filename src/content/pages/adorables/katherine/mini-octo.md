@@ -7,7 +7,7 @@ description: >-
   Size: L: ~1.35 W: ~1.25 H: 1.25
 
   All measurents are in inches and may vary because each item is handmade.
-price: $1
+price: 1
 variants:
   - name: Color
     options:

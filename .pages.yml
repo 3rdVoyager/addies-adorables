@@ -242,7 +242,7 @@ content:
         type: text
       - name: price
         label: Price
-        type: string
+        type: number
       - name: variants
         label: Product variants
         type: object

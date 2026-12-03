@@ -10,7 +10,7 @@ description: >-
 
 
   Customisable face details! 
-price: $15
+price: 15
 variants:
   - name: Color
     options:

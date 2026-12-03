@@ -5,6 +5,13 @@ import PageLayout from '../layouts/PageLayout.astro';
 const PLACEHOLDER_IMAGE =
   'https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon';
 
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 2,
+  }).format(price);
+
 const owners = [
   {
     directory: 'addie',
@@ -86,7 +93,7 @@ const sections = owners
                   />
                   <h3>{adorable.data.title}</h3>
                   {adorable.data.price && (
-                    <p class="card-price">{adorable.data.price}</p>
+                    <p class="card-price">{formatPrice(adorable.data.price)}</p>
                   )}
                 </a>
                 <div class="cart-product-actions" data-cart-product>
@@ -96,7 +103,7 @@ const sections = owners
                     data-cart-add
                     data-cart-id={adorable.id}
                     data-cart-title={adorable.data.title}
-                    data-cart-price={adorable.data.price ?? "0"}
+                    data-cart-price={adorable.data.price ?? 0}
                     data-cart-image={adorable.image}
                     data-cart-variants={JSON.stringify(
                       Object.fromEntries(

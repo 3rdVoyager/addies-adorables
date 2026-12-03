@@ -8,6 +8,13 @@ import "../styles/product.css";
 const PLACEHOLDER_IMAGE =
   "https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon";
 
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2,
+  }).format(price);
+
 const { productId, frontmatter, maker } = Astro.props as {
   productId: string;
   frontmatter: PageFrontmatter;
@@ -29,7 +36,9 @@ const gallery = frontmatter.gallery?.length
         {maker && <p class="product-maker-label">Made by {maker}</p>}
         <h1>{frontmatter.title}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
-        {frontmatter.price && <p class="product-price">{frontmatter.price}</p>}
+        {frontmatter.price && (
+          <p class="product-price">{formatPrice(frontmatter.price)}</p>
+        )}
         <div class="cart-product-actions" data-cart-product>
           {frontmatter.variants?.map((variant) => (
             <label class="cart-variant">
@@ -55,7 +64,7 @@ const gallery = frontmatter.gallery?.length
             data-cart-add
             data-cart-id={productId}
             data-cart-title={frontmatter.title}
-            data-cart-price={frontmatter.price ?? "0"}
+            data-cart-price={frontmatter.price ?? 0}
             data-cart-image={frontmatter.gallery?.[0] ?? ""}
           >
             Add to cart

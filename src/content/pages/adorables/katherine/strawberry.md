@@ -5,7 +5,7 @@ description: >-
   and a small loop for hanging!
 
   Size: Unavailable
-price: $20
+price: 20
 gallery:
   - /assets/uploads/images/1000001500.jpeg
   - /assets/uploads/images/1000001501.jpeg

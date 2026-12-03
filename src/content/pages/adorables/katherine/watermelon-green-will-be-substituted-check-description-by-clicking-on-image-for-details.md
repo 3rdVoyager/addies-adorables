@@ -13,7 +13,7 @@ description: >-
   *As of currently the base green color shown in the picture is unavailable so
   it will be substituted for a similar mint green color. (Shown in second
   picture)
-price: $7
+price: 7
 gallery:
   - /assets/uploads/images/IMG_5334.jpeg
   - /assets/uploads/images/IMG_5347.jpeg

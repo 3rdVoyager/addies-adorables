@@ -51,7 +51,7 @@ export type ContentSection = {
 export type PageFrontmatter = {
   title: string;
   description?: string;
-  price?: string;
+  price?: number;
   variants?: {
     name: string;
     options: {
@@ -110,7 +110,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    price: z.string().optional(),
+    price: z.number().optional(),
     variants: z
       .array(
         z.object({

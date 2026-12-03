@@ -6,7 +6,7 @@ description: >-
 
   All measurements are in inches and may vary from each item because they are
   handmade.
-price: $5
+price: 5
 variants:
   - name: Color
     options:
