@@ -53,6 +53,7 @@ const gallery = frontmatter.gallery?.length
                     data-cart-option-price={option.price ?? 0}
                   >
                     {option.name}
+                    {option.price ? ` (+${formatPrice(option.price)})` : ""}
                   </option>
                 ))}
               </select>
