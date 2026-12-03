@@ -251,7 +251,7 @@ function setupCartPage() {
             ${item.image ? `<img src="${item.image}" alt="">` : ""}
           </div>
           <div class="cart-item__details">
-            <h2>${item.title}</h2>
+            <h2><a href="/${item.id}/">${item.title}</a></h2>
             <p>${formatPrice(item.price)} each</p>
             ${formatVariantLabel(item) ? `<p>${formatVariantLabel(item).slice(2, -1)}</p>` : ""}
           </div>

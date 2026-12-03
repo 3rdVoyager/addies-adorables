@@ -26,11 +26,15 @@ export async function getStaticPaths() {
     }));
 }
 
-const { frontmatter, isAdorable, maker } = Astro.props;
+const { frontmatter, isAdorable, maker, productId } = Astro.props;
 ---
 
 {isAdorable ? (
-  <ProductLayout frontmatter={frontmatter} maker={maker} />
+  <ProductLayout
+    productId={productId}
+    frontmatter={frontmatter}
+    maker={maker}
+  />
 ) : (
   <ContentLayout frontmatter={frontmatter} />
 )}
