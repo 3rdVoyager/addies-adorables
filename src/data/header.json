@@ -13,8 +13,8 @@
         "href": "/about"
       },
       {
-        "label": "Get an Adorable",
-        "href": "/get-an-adorable"
+        "label": "Adorables",
+        "href": "/adorables"
       },
       {
         "label": "FAQ",
@@ -23,7 +23,7 @@
     ],
     "ctaLinks": [
       {
-        "label": "Adorables",
+        "label": "Shop",
         "href": "/adorables"
       },
       {

@@ -31,7 +31,7 @@ sections:
         blocks:
           - type: text
             text: |
-              ### Hats & Accessories
+              ### Accessories
 
               Seasonal hats, bows, hearts, and keychain rings to top off your adorable.
       - type: block
@@ -41,7 +41,7 @@ sections:
             text: |
               ### Custom Designs
 
-              Describe something new and Addie will crochet a one-of-a-kind design just for you.
+              Describe something new and we will create a one-of-a-kind design just for you.
   - color: pink
     blocks:
       - type: text
@@ -53,14 +53,4 @@ sections:
           **Custom colors** — tell us your palette or we will help you choose.
 
           **Small studio** — personal attention every step of the way.
-  - color: purple
-    blocks:
-      - type: text
-        text: |
-          ## Starting a Custom Order
-
-          Have something in mind? Take a look at the Get an Adorable page for more information.
-      - type: button
-        href: /get-an-adorable
-        title: "Get an Adorable"
 ---

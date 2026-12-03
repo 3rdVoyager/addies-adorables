@@ -11,9 +11,6 @@ sections:
         src: /assets/brand/logo.png
         alt: "Addie"
         size: medium
-      - type: text
-        text: |
-          Handmade crafts, crocheted with care, made to bring a little more joy.
       - type: button
         href: /adorables
         title: "Browse Adorables"
@@ -89,18 +86,18 @@ sections:
         blocks:
           - type: text
             text: |
-              ### 2. Choose Your Colors
+              ### 2. Choose Your Options
 
-              Tell us the colors you want, or let Addie surprise you.
+              Tell us the options you want, from colors to accessories.
       - type: block
         variant: card
         blocks:
           - type: text
             text: |
-              ### 3. Addie Makes It
+              ### 3. We Make It
 
               Each adorable is crocheted by hand, just for you.
       - type: button
-        href: /get-an-adorable
-        title: "Start a Custom Order"
+        href: /adorables
+        title: "Browse Adorables"
 ---

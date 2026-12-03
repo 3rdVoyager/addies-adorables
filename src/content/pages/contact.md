@@ -8,27 +8,12 @@ sections:
         text: |
           # Contact Us
 
-          Have a question or ready to order? We would love to hear from you.
+          Have a question or comment? We would love to hear from you.
   - color: purple
     blocks:
       - type: text
         text: |
           ## Email
 
-          Send us a message at **hello@example.com**.
-
-          To help us reply faster, include the item name, the colors you want, and the date you need it by.
-  - color: pink
-    blocks:
-      - type: text
-        text: |
-          ## What to Include
-
-          - Which adorable you want
-
-          - Colors for each part
-
-          - Whether you need pickup or shipping
-
-          - The date you need it by, if any
+          Send us an email at **hello@example.com**.
 ---
