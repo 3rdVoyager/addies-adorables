@@ -6,9 +6,9 @@ sections:
     blocks:
       - type: text
         text: |
-          # Welcome to Addie's Adorables!
+          # Welcome to Adorable Kreations!
       - type: image
-        src: /assets/brand/logo.png
+        src: /assets/brand/logo.webp
         alt: "Addie"
         size: medium
       - type: button
@@ -23,7 +23,7 @@ sections:
         text: |
           ## About
 
-          Addie started crocheting as a way to unwind after a long day. What began as a quiet hobby quickly turned into something more when friends started asking for their own little handmade friends. Addie's Adorables was born from a love of handmade gifts and the belief that a single, small crocheted friend can bring a lot of joy.
+          Addie started crocheting as a way to unwind after a long day. What began as a quiet hobby quickly turned into something more when friends started asking for their own little handmade friends. Adorable Kreations was born from a love of handmade gifts and the belief that a single, small crocheted friend can bring a lot of joy.
       - type: button
         href: /about
         title: "Learn More"

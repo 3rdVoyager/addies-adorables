@@ -1,7 +1,7 @@
 ---
-title: "Turkey Hat"
-description: "A hilarious hat in honor of a very large and important meal!"
+title: Turkey Hat
+description: A hilarious hat in honor of a very large and important meal!
 price: 25
 gallery:
-  - /assets/uploads/images/adorables/turkey-hat.webp
+  - /assets/uploads/images/turkey-hat.webp
 ---

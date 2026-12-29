@@ -1,19 +1,23 @@
 ---
-title: "Contact"
-description: "Get in touch to order an adorable or ask a question."
+title: Contact
+description: Get in touch to order an adorable or ask a question.
 sections:
   - color: blue
+    layout: auto
     blocks:
-      - type: text
-        text: |
+      - text: |
           # Contact Us
 
           Have a question or comment? We would love to hear from you.
+        type: text
   - color: purple
+    layout: auto
     blocks:
-      - type: text
-        text: |
+      - text: >-
           ## Email
 
-          Send us an email at **hello@example.com**.
+
+          Send us an email at
+          [adorablekreations1213@gmail.com](mailto:adorablekreations1213@gmail.com).
+        type: text
 ---

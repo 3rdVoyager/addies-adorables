@@ -8,8 +8,7 @@
   display: grid;
   grid-template-columns:
     minmax(0, 1fr)
-    repeat(2, minmax(8rem, 0.5fr))
-    minmax(14rem, 0.8fr);
+    repeat(2, minmax(8rem, 0.5fr));
   gap: var(--space-2xl);
   margin: 0 auto;
   padding: var(--space-2xl) clamp(1.25rem, 5vw, 4rem);

@@ -1,7 +1,7 @@
 ---
-title: "Horse Keychain"
+title: Horse Keychain
+description: A cute little companion to hang on any bag! Customizable horse colors.
 price: 5
-description: "A cute little companion to hang on any bag! Customizable horse colors."
 gallery:
-  - /assets/uploads/images/adorables/horse-keychain.webp
+  - /assets/uploads/images/horse-keychain.webp
 ---

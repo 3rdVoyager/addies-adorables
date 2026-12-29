@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "Answers to common questions about ordering Addie's Adorables."
+description: "Answers to common questions about ordering Adorable Kreations."
 sections:
   - color: blue
     blocks:

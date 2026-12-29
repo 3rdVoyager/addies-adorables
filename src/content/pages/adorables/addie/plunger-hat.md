@@ -1,7 +1,7 @@
 ---
-title: "Plunger Hat"
+title: Plunger Hat
+description: The perfect hat for a trip to the bathroom!
 price: 20
-description: "The perfect hat for a trip to the bathroom!"
 gallery:
-  - /assets/uploads/images/adorables/plunger-hat.webp
+  - /assets/uploads/images/plunger-hat.webp
 ---
