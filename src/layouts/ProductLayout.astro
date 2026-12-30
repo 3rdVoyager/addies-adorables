@@ -26,16 +26,14 @@ const gallery = frontmatter.gallery?.length
   : [PLACEHOLDER_IMAGE];
 ---
 
-<PageLayout
-  pageTitle={frontmatter.title}
-  description={frontmatter.description}
->
+<PageLayout pageTitle={frontmatter.title} description={frontmatter.description}>
   <article class="product-page">
     <header class="product-header">
       <div class="product-intro">
         {maker && <p class="product-maker-label">Made by {maker}</p>}
         <h1>{frontmatter.title}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
+        {frontmatter.size && <p class="product-size">Size: {frontmatter.size}</p>}
         {frontmatter.price && (
           <p class="product-price">{formatPrice(frontmatter.price)}</p>
         )}
@@ -67,11 +65,23 @@ const gallery = frontmatter.gallery?.length
             data-cart-title={frontmatter.title}
             data-cart-price={frontmatter.price ?? 0}
             data-cart-image={frontmatter.gallery?.[0] ?? ""}
-            data-cart-variant-options={JSON.stringify(frontmatter.variants ?? [])}
+            data-cart-variant-options={JSON.stringify(
+              frontmatter.variants ?? [],
+            )}
           >
             Add to cart
           </button>
         </div>
+        {frontmatter.notes && (
+          <aside class="product-notes" aria-label="Product notes">
+            <p class="product-notes__title">Important Notes</p>
+            <ul>
+              {frontmatter.notes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
 
       {gallery.length > 0 && (
@@ -86,14 +96,12 @@ const gallery = frontmatter.gallery?.length
       )}
     </header>
 
-    {
-      frontmatter.sections.map((section) => (
-        <ContentSection
-          color={section.color}
-          layout={section.layout}
-          blocks={section.blocks}
-        />
-      ))
-    }
+    {frontmatter.sections.map((section) => (
+      <ContentSection
+        color={section.color}
+        layout={section.layout}
+        blocks={section.blocks}
+      />
+    ))}
   </article>
 </PageLayout>

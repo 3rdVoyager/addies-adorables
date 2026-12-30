@@ -1,12 +1,11 @@
 ---
 title: Mini Whale
 description: >-
-  A cute little whale that can travel out of water! Size: L: ~2.75, W: ~2.75, H:
-  ~1.5
-
-  All measurements are in inches and may vary from each item because they are
-  handmade.
+  A cute little whale that can travel out of water!
 price: 5
+size: "L: ~2.75 W: ~2.75 H: ~1.5"
+notes:
+  - "All measurements are in inches and may vary from each item because they are handmade."
 variants:
   - name: Color
     options:

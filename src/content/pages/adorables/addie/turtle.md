@@ -1,7 +1,9 @@
 ---
-title: "Turtle"
-price: 15
-description: "Adorable little turtles for any nature lover! Customizable shell colors and patterns."
+title: Turtle
+description: >-
+  Adorable little turtles for any nature lover! Customizable shell colors and
+  patterns.
+price: 5
 gallery:
-  - /assets/uploads/images/adorables/turtles.webp
+  - /assets/uploads/images/turtles.webp
 ---

@@ -2,12 +2,10 @@
 title: Classic Octopus
 description: >
   A classic crochet octopus.
-
-  Size: L: ~2.7 W: ~2.7 H: ~2.25
-
-  All measurements are in inches and may vary from each item because they are
-  handmade.
 price: 10
+size: "L: ~2.7 W: ~2.7 H: ~2.25"
+notes:
+  - "All measurements are in inches and may vary from each item because they are handmade."
 variants:
   - name: Color
     options:

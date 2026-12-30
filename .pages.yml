@@ -243,6 +243,16 @@ content:
       - name: price
         label: Price
         type: number
+      - name: size
+        label: Size
+        type: string
+      - name: notes
+        label: Notes
+        type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value}"
       - name: variants
         label: Product variants
         type: object
