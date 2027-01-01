@@ -30,7 +30,6 @@ const gallery = frontmatter.gallery?.length
   <article class="product-page">
     <header class="product-header">
       <div class="product-intro">
-        {maker && <p class="product-maker-label">Made by {maker}</p>}
         <h1>{frontmatter.title}</h1>
         {frontmatter.description && <p>{frontmatter.description}</p>}
         {frontmatter.size && <p class="product-size">Size: {frontmatter.size}</p>}

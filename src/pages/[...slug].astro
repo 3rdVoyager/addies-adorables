@@ -7,7 +7,11 @@ export async function getStaticPaths() {
   const pages = await getCollection("pages");
 
   return pages
-    .filter((page) => page.id !== "index")
+    .filter(
+      (page) =>
+        page.id !== "index" &&
+        !(page.id.startsWith("shop/") && page.id.split("/").length === 2),
+    )
     .map((page) => ({
       params: {
         slug: page.id,
@@ -15,21 +19,21 @@ export async function getStaticPaths() {
       props: {
         productId: page.id,
         frontmatter: page.data,
-        isAdorable: page.id.startsWith("adorables/"),
+        isProduct: page.id.startsWith("shop/"),
         maker:
-          page.id.startsWith("adorables/addie/")
+          page.id.startsWith("shop/adorables/")
             ? "Addie"
-            : page.id.startsWith("adorables/katherine/")
+            : page.id.startsWith("shop/kreations/")
               ? "Katherine"
               : undefined,
       },
     }));
 }
 
-const { frontmatter, isAdorable, maker, productId } = Astro.props;
+const { frontmatter, isProduct, maker, productId } = Astro.props;
 ---
 
-{isAdorable ? (
+{isProduct ? (
   <ProductLayout
     productId={productId}
     frontmatter={frontmatter}

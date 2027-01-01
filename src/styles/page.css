@@ -75,8 +75,13 @@
   box-shadow: var(--shadow-md);
 }
 
+.maker-section .card-grid {
+  margin: 0;
+}
+
 .maker-section-header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: var(--space-md);
 }
@@ -93,26 +98,6 @@
 
 .maker-section-header > div:last-child > p:last-child {
   color: var(--color-text-muted);
-}
-
-.maker-avatar {
-  display: grid;
-  flex: 0 0 auto;
-  width: 4rem;
-  height: 4rem;
-  place-items: center;
-  border: 2px solid var(--color-border-pink);
-  border-radius: 50%;
-  background: var(--cream-200);
-  color: var(--pink-700);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-}
-
-.maker-section--katherine .maker-avatar {
-  border-color: #8d73c7;
-  background: #f3edff;
-  color: #66509d;
 }
 
 .page-content > * {

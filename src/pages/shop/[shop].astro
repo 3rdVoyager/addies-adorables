@@ -1,0 +1,94 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+
+const PLACEHOLDER_IMAGE =
+  "https://placehold.co/600x600/eaf6ff/29485a.svg?text=Image+coming+soon";
+
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2,
+  }).format(price);
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  const shops = pages.filter(
+    (page) => page.id.startsWith("shop/") && page.id.split("/").length === 2,
+  );
+
+  return shops.map((shop) => {
+    const shopDirectory = shop.id.split("/")[1];
+
+    return {
+      params: { shop: shopDirectory },
+      props: {
+        shop,
+        products: pages
+          .filter((page) => page.id.startsWith(`${shop.id}/`))
+          .sort((first, second) =>
+            first.data.title.localeCompare(second.data.title),
+          ),
+      },
+    };
+  });
+}
+
+const { shop, products } = Astro.props;
+---
+
+<PageLayout pageTitle={shop.data.title} description={shop.data.description}>
+  <article class="page-content adorables-page makers-page">
+    <header class="maker-intro">
+      <h1>{shop.data.title}</h1>
+      {shop.data.description && <p>{shop.data.description}</p>}
+    </header>
+
+    <div class="card-grid">
+      {products.map((product) => (
+        <article class="content-card">
+          <a class="content-card-link" href={`/${product.id}/`}>
+            <img
+              class="card-image"
+              src={product.data.gallery?.[0] ?? PLACEHOLDER_IMAGE}
+              alt={product.data.title}
+              loading="lazy"
+            />
+            <h2>{product.data.title}</h2>
+            {product.data.price && (
+              <p class="card-price">{formatPrice(product.data.price)}</p>
+            )}
+          </a>
+          <div class="cart-product-actions" data-cart-product>
+            <button
+              class="button card-add-to-cart"
+              type="button"
+              data-cart-add
+              data-cart-id={product.id}
+              data-cart-title={product.data.title}
+              data-cart-price={product.data.price ?? 0}
+              data-cart-image={product.data.gallery?.[0] ?? ""}
+              data-cart-variant-options={JSON.stringify(
+                product.data.variants ?? [],
+              )}
+              data-cart-variants={JSON.stringify(
+                Object.fromEntries(
+                  (product.data.variants ?? []).map((variant) => [
+                    variant.name,
+                    {
+                      option: variant.options[0].name,
+                      price: variant.options[0].price ?? 0,
+                    },
+                  ]),
+                ),
+              )}
+            >
+              Add to cart
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </article>
+</PageLayout>

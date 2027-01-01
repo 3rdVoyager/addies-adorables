@@ -124,6 +124,39 @@
     gap: var(--space-xl);
   }
 
+  .product-intro {
+    display: contents;
+  }
+
+  .product-intro > .product-maker-label {
+    order: 1;
+  }
+
+  .product-intro > h1 {
+    order: 2;
+  }
+
+  .product-header .gallery {
+    grid-column: 1;
+    order: 3;
+  }
+
+  .product-intro > p:not(.product-maker-label):not(.product-price) {
+    order: 4;
+  }
+
+  .product-intro > .product-price {
+    order: 5;
+  }
+
+  .product-intro > .cart-product-actions {
+    order: 6;
+  }
+
+  .product-intro > .product-notes {
+    order: 7;
+  }
+
   .product-header .gallery {
     justify-self: stretch;
   }

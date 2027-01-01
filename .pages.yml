@@ -222,10 +222,10 @@ content:
             collapsed: true
             summary: "{fields.color} section"
 
-  - name: adorables
-    label: Adorables
+  - name: shop
+    label: Shop
     type: collection
-    path: src/content/pages/adorables
+    path: src/content/pages/shop
     subfolders: true
     format: yaml-frontmatter
     filename: "{fields.title}.md"

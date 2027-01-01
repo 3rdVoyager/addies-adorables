@@ -12,10 +12,10 @@ sections:
         alt: "Addie"
         size: medium
       - type: button
-        href: /adorables
+        href: /shop
         title: "Browse Adorables"
       - type: button
-        href: /get-an-adorable
+        href: /shop
         title: "Get an Adorable"
   - color: sage
     blocks:
@@ -42,7 +42,7 @@ sections:
             blocks:
               - type: text
                 text: |
-                  ### [Crochet Bunny Plushie](/adorables/addie/bunny-plushie/)
+                  ### [Crochet Bunny Plushie](/shop/adorables/bunny-plushie/)
               - type: image
                 src: /assets/uploads/images/adorables/bunny-plushie.webp
                 crop: square
@@ -51,7 +51,7 @@ sections:
             blocks:
               - type: text
                 text: |
-                  ### [Crochet Rose Keychain](/adorables/addie/rose-keychain/)
+                  ### [Crochet Rose Keychain](/shop/adorables/rose-keychain/)
 
               - type: image
                 src: /assets/uploads/images/adorables/rose-keychain.webp
@@ -61,12 +61,12 @@ sections:
             blocks:
               - type: text
                 text: |
-                  ### [Crochet Turkey Hat](/adorables/addie/turkey-hat/)
+                  ### [Crochet Turkey Hat](/shop/adorables/turkey-hat/)
               - type: image
                 src: /assets/uploads/images/adorables/turkey-hat.webp
                 crop: square
       - type: button
-        href: /adorables
+        href: /shop
         title: "Browse All Adorables"
   - color: purple
     blocks:
@@ -98,6 +98,6 @@ sections:
 
               Each adorable is crocheted by hand, just for you.
       - type: button
-        href: /adorables
+        href: /shop
         title: "Browse Adorables"
 ---
