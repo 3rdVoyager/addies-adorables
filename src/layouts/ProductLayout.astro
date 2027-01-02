@@ -31,7 +31,7 @@ const gallery = frontmatter.gallery?.length
     <header class="product-header">
       <div class="product-intro">
         <h1>{frontmatter.title}</h1>
-        {frontmatter.description && <p>{frontmatter.description}</p>}
+        {frontmatter.description && <p class="product-description">{frontmatter.description}</p>}
         {frontmatter.size && <p class="product-size">Size: {frontmatter.size}</p>}
         {frontmatter.price && (
           <p class="product-price">{formatPrice(frontmatter.price)}</p>
