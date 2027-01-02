@@ -1,6 +1,5 @@
 ---
 import PageLayout from "./PageLayout.astro";
-import ContentSection from "../components/ContentSection.astro";
 import Gallery from "../components/Gallery.astro";
 import type { PageFrontmatter } from "../content.config";
 import "../styles/product.css";
@@ -27,10 +26,10 @@ const gallery = frontmatter.gallery?.length
 ---
 
 <PageLayout pageTitle={frontmatter.title} description={frontmatter.description}>
-  <article class="product-page">
-    <header class="product-header">
-      <div class="product-intro">
-        <h1>{frontmatter.title}</h1>
+  <div class="product-detail">
+    <section class="product-overview" aria-labelledby="product-title">
+      <div class="product-info">
+        <h1 id="product-title">{frontmatter.title}</h1>
         {frontmatter.description && <p class="product-description">{frontmatter.description}</p>}
         {frontmatter.size && <p class="product-size">Size: {frontmatter.size}</p>}
         {frontmatter.price && (
@@ -93,14 +92,7 @@ const gallery = frontmatter.gallery?.length
           alt={frontmatter.title}
         />
       )}
-    </header>
+    </section>
 
-    {frontmatter.sections.map((section) => (
-      <ContentSection
-        color={section.color}
-        layout={section.layout}
-        blocks={section.blocks}
-      />
-    ))}
-  </article>
+  </div>
 </PageLayout>

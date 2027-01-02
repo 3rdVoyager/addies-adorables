@@ -1,9 +1,9 @@
-.product-page {
+.product-detail {
   display: grid;
   gap: var(--space-xl);
 }
 
-.product-header {
+.product-overview {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   gap: clamp(var(--space-xl), 8vw, var(--space-3xl));
@@ -12,23 +12,23 @@
   background: var(--color-bg);
 }
 
-.product-intro {
+.product-info {
   display: grid;
   gap: var(--space-sm);
   max-width: 34rem;
 }
 
-.product-intro h1,
-.product-intro p {
+.product-info h1,
+.product-info p {
   margin: 0;
 }
 
-.product-intro>p:not(.product-maker-label):not(.product-price) {
+.product-info>p:not(.product-maker):not(.product-price) {
   color: var(--color-text-muted);
   font-size: var(--text-lg);
 }
 
-.product-intro>p.product-size {
+.product-info>p.product-size {
   display: inline-block;
   width: fit-content;
   padding: var(--space-2xs) var(--space-xs);
@@ -39,7 +39,7 @@
   font-weight: 700;
 }
 
-.product-maker-label {
+.product-maker {
   color: var(--color-text-accent);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -58,7 +58,7 @@
   margin-top: var(--space-xs);
 }
 
-.product-intro .cart-product-actions {
+.product-info .cart-product-actions {
   justify-items: start;
 }
 
@@ -103,65 +103,61 @@
   content: "";
 }
 
-.product-header .gallery {
+.product-overview .gallery {
   width: 100%;
   max-width: 38rem;
   justify-self: end;
 }
 
-.product-header .gallery img {
+.product-overview .gallery img {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
-.product-page>.content-section {
-  width: 100%;
-}
-
 @media (max-width: 750px) {
-  .product-header {
+  .product-overview {
     grid-template-columns: 1fr;
-    gap: var(--space-xl);
+    gap: var(--space-sm);
   }
 
-  .product-intro {
+  .product-info {
     display: contents;
   }
 
-  .product-intro>.product-maker-label {
+  .product-info>.product-maker {
     order: 1;
   }
 
-  .product-intro>h1 {
+  .product-info>h1 {
     order: 2;
   }
 
-  .product-intro .product-description {
+  .product-info .product-description {
     order: 3;
   }
 
-  .product-intro .product-size {
+  .product-info .product-size {
     order: 4;
   }
 
-  .product-header .gallery {
+  .product-overview .gallery {
     grid-column: 1;
     order: 5;
   }
 
-  .product-intro>.product-price {
+  .product-info>.product-price {
     order: 6;
   }
 
-  .product-intro>.cart-product-actions {
+  .product-info>.cart-product-actions {
     order: 7;
   }
 
-  .product-intro>.product-notes {
+  .product-info>.product-notes {
     order: 8;
   }
 
-  .product-header .gallery {
+  .product-overview .gallery {
     justify-self: stretch;
   }
 }

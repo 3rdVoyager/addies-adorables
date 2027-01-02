@@ -289,14 +289,6 @@ content:
           multiple:
             max: 20
           unique: true
-      - name: sections
-        label: Page sections
-        component: section
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.color} section"
-
   - name: header
     label: Header
     type: file
